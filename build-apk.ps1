@@ -15,12 +15,7 @@ foreach ($Path in $env:JAVA_HOME, $env:ANDROID_HOME) {
 }
 
 $Variant = "release"
-if (-not (Test-Path (Join-Path $Android "keystore.properties"))) {
-    $Variant = "debug"
-    Write-Warning "web/android/keystore.properties is missing, so this is a DEBUG build."
-    Write-Warning "It installs and runs, but the Play Store rejects it and a later signed release cannot update it."
-    Write-Warning "Copy keystore.properties.example to keystore.properties and fill it in to build a signed release."
-}
+if (-not (Test-Path (Join-Path $Android "keystore.properties"))) { $Variant = "debug" }
 
 Push-Location $Web
 try {
@@ -38,3 +33,8 @@ $Apk = Join-Path $Android "app\build\outputs\$($Brand.slug).apk"
 Copy-Item (Join-Path $Android "app\build\outputs\apk\$Variant\app-$Variant.apk") $Apk -Force
 $Size = [math]::Round((Get-Item $Apk).Length / 1MB, 1)
 Write-Host "$Variant APK: $Apk ($Size MB)" -ForegroundColor Green
+if ($Variant -eq "debug") {
+    Write-Warning "web/android/keystore.properties is missing, so this is a DEBUG build."
+    Write-Warning "It installs and runs, but the Play Store rejects it and a later signed release cannot update it."
+    Write-Warning "Copy keystore.properties.example to keystore.properties and fill it in to build a signed release."
+}

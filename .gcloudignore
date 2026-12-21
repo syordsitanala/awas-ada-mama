@@ -1,0 +1,8 @@
+# Upload only what the Dockerfile needs: the server config and the built site, APK included.
+/*
+!/Dockerfile
+!/.dockerignore
+!/nginx.conf
+!/web/
+/web/*
+!/web/dist/

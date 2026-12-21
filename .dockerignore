@@ -1,0 +1,4 @@
+# The image only needs the server config and the built site, APK included.
+*
+!nginx.conf
+!web/dist

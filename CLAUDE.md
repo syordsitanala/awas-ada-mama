@@ -1,41 +1,70 @@
 # Ganti Saluran! (nama sementara)
 
-Game arcade 2D satu layar dalam satu file: `index.html` (HTML + CSS + JS, canvas 960x540, tanpa dependency, tanpa build step). Semua teks di game berbahasa Indonesia santai.
+Game arcade 2D satu tombol. Dari satu repo jadi tiga: landing page (`/`), game web (`/play`), dan APK Android (`/download/ganti-saluran.apk`). TypeScript, Vite, Canvas 2D, Capacitor 7. Tanpa backend, tanpa framework UI, tanpa CDN. Semua teks yang dilihat pemain berbahasa Indonesia santai; kode, komentar, dan `docs/` berbahasa Inggris.
+
+- `docs/ARCHITECTURE.md`: susunan kode dan alur satu frame.
+- `docs/ADD_A_THEME.md`: cara bikin tema baru.
+- `README.md`: perintah, APK, dan rilis.
 
 ## Cara main
 
 - Pemain adalah anak yang disuruh ngerjain PR tapi mau nonton kartun "Kapten Kucing".
-- Ada 5 saluran TV tiap malam, urutannya diacak. Dua selalu ada: Kelas Pak Rumus (PR naik) dan Kapten Kucing (meter Seru naik). Tiga lagi dipilih acak dari `FILL`: Menantu Tertukar, Pendekar Naga, Pocong Curhat, Gosip Tetangga, Semut TV. Saluran `FILL` belum punya efek ke gameplay, cuma beda tayangan, ekspresi si anak, dan komentar Mama.
-- Gaya visual: lukisan ala film animasi pedesaan (rumah kayu, sawah, awan kumulus, cahaya hangat), digambar penuh di canvas. Latar dilukis sekali ke sprite saat load (`buildSprites`, `getLand`), tokoh digambar tiap frame (`face`, `drawKid`, `drawMom`), tayangan TV ada di `SCR`. Langit di jendela berubah dari senja ke malam mengikuti jam.
-- Semua tokoh orisinal. Jangan pakai atau meniru karakter milik studio lain.
-- Font Zen Maru Gothic dan Kaisei Decol dari Google Fonts, perlu dibundel lokal buat APK offline.
-- Mama datang berkala. Tandanya bunyi langkah dan bayangan kaki di bawah pintu. Kalau pintu kebuka saat TV di Kapten Kucing, pemain ketahuan dan nyawa berkurang (3 nyawa).
+- Ada 5 saluran TV tiap malam, urutannya diacak. Dua selalu ada: Kelas Pak Rumus (PR naik) dan Kapten Kucing (meter Seru naik). Tiga lagi dipilih acak dari Menantu Tertukar, Pendekar Naga, Pocong Curhat, Gosip Tetangga, Semut TV. Tiga ini belum punya efek ke gameplay, cuma beda tayangan, ekspresi si anak, dan komentar Mama.
+- Mama datang berkala. Tandanya bunyi langkah dan bayangan kaki di bawah pintu. Mulai malam 4 Mama kadang datang tanpa suara, tandanya cuma bayangan. Kalau pintu kebuka saat TV di Kapten Kucing, pemain ketahuan dan nyawa berkurang (3 nyawa).
 - Malam selesai saat PR 100% sebelum jam 21:00. Bintang dihitung dari meter Seru.
 - Combo: makin lama bertahan di Kapten Kucing, pengali naik x1, x2, x3. Reset kalau pindah saluran atau ketahuan.
 - Adegan Seru: tiap sekitar 9-13 detik, selama 4,5-6 detik Seru naik dobel (bisa sampai x6). HUD menampilkan hitung mundurnya.
-- Kesulitan per malam diatur di `cfg(n)`.
+- Semua angka ada di `web/src/game/core/config.ts`: `RULES` sama tiap malam, `nightConfig(night)` bikin makin susah.
 
 ## Kontrol
 
-Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Di HP ada tombol saluran 1-5 di samping kanan layar (di bawah kalau portrait).
+Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Layar sentuh dapat tombol saluran 1-5 dan jeda, di kanan gambar (di bawah kalau portrait). Tombol kembali di APK: main → jeda → menu → keluar. Game jeda sendiri kalau tab atau app ditinggal.
+
+## Perintah
+
+Di `web/`: `npm run dev`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run art`. Di root: `start-dev.ps1`, `build-apk.ps1`, `deploy-cloudrun.ps1`.
+
+## Aturan
+
+1. `core/` murni: cuma import sesama core, tanpa DOM, `Date`, atau `Math.random` (RNG disuntik). Core kenal peran saluran (`study`, `fun`, `filler`), bukan nama acara.
+2. Tema cuma baca state dan menggambar. Suara, toast, dan getar bereaksi ke `GameEvent`.
+3. `landing/` boleh pakai kode gambar tema. `game/` nggak pernah import `landing/`.
+4. `main.ts` satu-satunya tempat modul dirangkai. Satu file satu tugas, usahakan di bawah 300 baris. Jangan bikin abstraksi yang belum dipakai.
+5. Latar dilukis sekali di `prepare()`, bukan tiap frame.
+6. Teks game ada di `web/src/game/content/`, teks landing page di `web/index.html` dan `web/src/landing/copy.ts`.
+7. Nama, slug, app id, service, dan region cuma di `web/brand.json`; versi di `web/package.json`. Habis ganti nama atau gambar chibi, jalankan `npm run art`.
+
+Aturan 1-3 dijaga ESLint.
+
+## Tema
+
+- Chibi (`themes/chibi`) selalu jadi tema awal. Pasar Malam (`themes/ghibli`) dimuat waktu dipilih di menu.
+- `ghibli` cuma id internal. Jangan sampai muncul di UI, landing page, URL, nama file hasil build, atau halaman toko. Build menggantinya jadi `pasarmalam`.
+- Semua tokoh, bangunan, dan adegan orisinal. Jangan pakai atau meniru karakter milik studio lain, dan jangan menjiplak cuplikan film.
+- Pasar Malam: bianglala di jendela adalah jam. Posisinya menunjukkan sisa waktu sampai 21:00.
+
+## Rilis
+
+- Jangan deploy, push, atau bikin resource cloud kalau nggak diminta.
+- `deploy-cloudrun.ps1 -ProjectId ... [-Domain ...]` jalan dari cek sampai live. `-BuildOnly` berhenti sebelum nyentuh Google Cloud.
+- APK rilis butuh `web/android/keystore.properties`. Tanpa itu hasilnya APK debug, dengan peringatan.
 
 ## Rencana
 
-1. Web: sajikan `index.html` lewat container kecil (nginx) di Cloud Run (GCP). `Dockerfile` dan `nginx.conf` sudah ada (menyajikan `tema ghibli/index.html`), belum di-deploy.
-2. Deploy otomatis dari GitHub (GitHub Actions) tiap push ke `main`.
-3. APK Android: bungkus file yang sama (misalnya Capacitor), layar landscape, build lewat GitHub Actions.
-4. Iklan asli dipasang nanti di APK, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
+1. Deploy pertama ke Cloud Run dan sambungkan domain.
+2. Bikin keystore, lalu rilis APK bertanda tangan.
+3. Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
 
 ## Ide ekspansi yang belum dikerjakan
 
-- Saluran `FILL` punya fungsi (misalnya Mama ikut duduk nonton kalau TV lagi di Menantu Tertukar).
+- Saluran `filler` punya fungsi (misalnya Mama ikut duduk nonton kalau TV lagi di Menantu Tertukar).
 - Anggota keluarga lain (adik tukang ngadu, Bapak, kucing).
 - Kejadian khas Indonesia (mati lampu, tukang nasi goreng lewat, hujan deras).
 - Mode cerita seminggu dengan rapor.
 
 ## Catatan teknis
 
-- Tombol saluran HP ada di `#chans`, cuma muncul kalau `pointer:coarse`. Tombol jeda di HP belum ada.
-- Bonus PR 1,9x aktif saat Mama duduk lama: state `peek` dengan flag `m.stay`.
-- Skor terbaik disimpan di `localStorage` dengan kunci `gs_best`.
-- Gambar ulang gaya lukisan, tombol saluran HP, dan bonus PR belum dites main.
+- `tests/traces.test.ts` memutar ulang permainan yang direkam dari prototipe satu file. Tes ini gagal begitu angka atau urutan aturan berubah. Kalau perubahannya memang disengaja, hapus tes itu beserta `tests/fixtures/`.
+- Bonus PR 1,9x waktu Mama berdiri lama nggak pernah aktif di prototipe, karena kodenya mengecek state yang nggak ada. Jadi nggak dibawa ke `core/`. Kalau mau dihidupkan: `mom.phase === 'peek' && mom.stay` di `core/step.ts`.
+- Skor terbaik disimpan di `localStorage` dengan kunci `<slug>:best`, jadi hilang kalau slug diganti.
+- Folder `josh konsep */` berisi cuplikan film buat bahan belajar. Di-ignore git, jangan pernah di-commit, dijiplak, atau ikut rilis.

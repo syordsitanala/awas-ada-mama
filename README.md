@@ -1,0 +1,79 @@
+# Ganti Saluran!
+
+A one-button arcade game, in Indonesian. You are supposed to do your homework, but Kapten Kucing is on. Watch it in
+secret, listen for Mama, and switch back to the lesson before she opens the door.
+
+One repo ships three things:
+
+| Address                       | What                                          |
+| ----------------------------- | --------------------------------------------- |
+| `/`                           | Landing page                                  |
+| `/play`                       | The game in the browser                       |
+| `/download/ganti-saluran.apk` | Android app that opens straight into the game |
+
+There is no backend. The game runs fully offline and has two themes: Chibi (default) and Pasar Malam.
+
+## Start
+
+Needs Node 24 or newer.
+
+```powershell
+.\start-dev.ps1
+```
+
+Then open http://localhost:5173 for the landing page and http://localhost:5173/play for the game. A phone on the same
+Wi-Fi can use the "Network" address it prints.
+
+## Commands
+
+Run these in `web/`.
+
+| Command                           | What it does                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `npm run dev`                     | Dev server                                                                   |
+| `npm run lint` / `npm run format` | Check / fix code style. Lint also guards which folder may import which       |
+| `npm run typecheck`               | TypeScript                                                                   |
+| `npm test`                        | Game rules, recorded games and the theme contract                            |
+| `npm run build`                   | Website into `web/dist`                                                      |
+| `npm run build:android`           | App bundle into `web/dist-android`                                           |
+| `npm run art`                     | Repaints icons, share image and screenshots from the game's art, with Chrome |
+
+## Name, id and region
+
+They live in `web/brand.json`, and the landing page, game, Android app and deploy script all read them from there. After
+changing the name, run `npm run art`, because the name is painted into the share image. The app id cannot change any
+more once the app is in the Play Store. The version is in `web/package.json`: raise it for every release.
+
+## Android app
+
+```powershell
+.\build-apk.ps1
+```
+
+Needs Android Studio with SDK 35. The APK lands in `web/android/app/build/outputs/`.
+
+Without a keystore this is a debug build. It installs and runs, but the Play Store rejects it, and a later signed
+release cannot update it: players would have to uninstall first. To sign releases, copy
+`web/android/keystore.properties.example` to `keystore.properties` and follow the steps in it. Neither the keystore nor
+the properties file is ever committed. Keep a backup of both.
+
+## Release
+
+```powershell
+.\deploy-cloudrun.ps1 -ProjectId my-project -Domain game.example.com
+```
+
+It runs the checks, builds website and app, puts the APK on the website, deploys to Cloud Run, and checks that `/`,
+`/play` and the APK answer. You need `gcloud auth login` and a project with billing. `-BuildOnly` stops before anything
+reaches Google Cloud. To look at that build, run `npm run preview` in `web/` and open http://localhost:4173.
+
+`-Domain` is optional. It only sets the address that the pages give to search engines and share previews. Connecting the
+domain is a one-time step of its own. Cloud Run's built-in
+[domain mapping](https://docs.cloud.google.com/run/docs/mapping-custom-domains) does not cover Jakarta
+(`asia-southeast2`), so use a load balancer or Firebase Hosting in front of the service, or pick a
+[region that has it](https://docs.cloud.google.com/run/docs/locations), such as `asia-southeast1`, in `brand.json`.
+
+## More
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code fits together
+- [docs/ADD_A_THEME.md](docs/ADD_A_THEME.md): how to build a third theme
