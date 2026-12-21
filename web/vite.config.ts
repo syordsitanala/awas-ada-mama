@@ -51,11 +51,12 @@ function cleanRoutes(): Plugin {
   };
 }
 
-/** The app opens straight into the game, so its index.html is the game page. */
+/** The app opens straight into the game: its index.html is the game page, without the links meant for browsers. */
 function gameAsIndex(outDir: string): Plugin {
   return {
     name: 'game-as-index',
     apply: 'build',
+    transformIndexHtml: (html) => html.replace(/\s*<link rel="(?:canonical|icon)"[^>]*>/g, ''),
     closeBundle: () => renameSync(resolve(root, outDir, 'play.html'), resolve(root, outDir, 'index.html')),
   };
 }

@@ -2,11 +2,12 @@ import { FOOTSTEP } from '../../content/dialogue';
 import { smooth } from '../../render/math';
 import { paintSprite, type Sprite } from '../../render/sprite';
 import type { DoorPose } from '../../render/view';
-import { drawMom, type MomPose } from './characters/mom';
+import { drawMom } from './characters/mom';
+import type { MomPose } from './characters/momPoses';
+import { paintDoorLeaf, paintHallway } from './doorLeaf';
 import type { Wind } from './motion';
 import { LINE, PAPER } from './palette';
 import { CelPen } from './pen';
-import { paintDoorLeaf, paintHallway } from './props';
 import { DOOR, FLOOR } from './room';
 
 const { x: X, y: Y, w: W, h: H } = DOOR;

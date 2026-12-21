@@ -1,7 +1,8 @@
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { paintSprite, type Sprite } from '../../render/sprite';
 import { Brush, type Box } from './brush';
-import { drawMom, MOM_POSES } from './characters/mom';
+import { drawMom } from './characters/mom';
+import { MOM_POSES } from './characters/momPoses';
 import { paintFair } from './fair';
 import { DOORWAY, paintHouseFront, paintSmallHouse } from './house';
 import { Wind } from './motion';

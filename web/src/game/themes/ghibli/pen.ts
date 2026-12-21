@@ -25,19 +25,4 @@ export class CelPen extends Pen {
     ctx.restore();
     if (line > 0) this.path(shape, null, LINE, line);
   }
-
-  /** Arm or leg with one bend. The shadow runs along its lower edge. */
-  limb(
-    points: readonly [number, number, number, number, number, number],
-    width: number,
-    fill: string,
-    shade: string,
-    line = 1.8,
-  ): void {
-    const [x0, y0, cx, cy, x1, y1] = points;
-    const drop = width * 0.27;
-    this.curve(points, LINE, width + line * 2);
-    this.curve(points, shade, width);
-    this.curve([x0, y0 - drop, cx, cy - drop, x1, y1 - drop * 0.6], fill, width * 0.62);
-  }
 }

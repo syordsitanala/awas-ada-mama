@@ -1,5 +1,5 @@
 /**
- * Repaints the icons, the share image and the landing page screenshots: `npm run art`.
+ * Repaints the icons of the site and the app, the share image and the landing page screenshots: `npm run art`.
  * Run it after changing the name in brand.json or the chibi art. Needs Chrome; set CHROME_PATH if it is not found.
  */
 import { spawn } from 'node:child_process';

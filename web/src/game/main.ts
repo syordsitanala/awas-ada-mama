@@ -9,6 +9,7 @@ import { fitCanvas } from './engine/canvas';
 import { bindInput } from './engine/input';
 import { createLoop } from './engine/loop';
 import { loadBestScore, saveBestScore } from './engine/storage';
+import { platform } from './platform';
 import { createEffects, fadeEffects, showEvent, type Effects } from './render/effects';
 import type { Theme, ThemeChannel } from './render/theme';
 import { themedLineup } from './render/view';
@@ -42,18 +43,19 @@ const { surface } = fitCanvas(canvas, () => theme?.prepare());
 
 const menu = createMenu({ themes: THEMES, theme: DEFAULT_THEME, onPickTheme: useTheme, onStart: startGame });
 const pause = createPause({ onResume: () => setPaused(false), onQuit: openMenu });
-const clearCard = createClearCard(startNextNight);
+const clearCard = createClearCard(() => void startNextNight());
 const overCard = createOverCard(startGame, openMenu);
 const cards = [menu, pause, clearCard, overCard];
 const mute = createMuteButton((muted) => audio.setMuted(muted));
-const home = createHomeLink();
+const home = platform.hasLandingPage ? createHomeLink() : null;
 const pad = createTouchPad({
   channels: CHANNELS_PER_NIGHT,
   onSelect: (channel) => act({ type: 'select', channel }),
   onPause: pauseIfPlaying,
 });
+pad.update(null);
 
-const stage = el('div', 'stage', canvas, mute, home, ...cards.map((card) => card.element));
+const stage = el('div', 'stage', canvas, mute, ...(home ? [home] : []), ...cards.map((card) => card.element));
 document.querySelector('#game')?.append(el('div', 'stage-area', stage), pad.element);
 
 bindInput(canvas, {
@@ -67,6 +69,7 @@ bindInput(canvas, {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pauseIfPlaying();
 });
+platform.onBackButton(goBack);
 
 function act(action: PlayerAction): void {
   if (!isPlaying()) return;
@@ -82,9 +85,17 @@ function isPlaying(): boolean {
   return session?.state.mode === 'play' && !paused;
 }
 
+/** Playing, then the pause card, then the menu. Returns false in the menu. */
+function goBack(): boolean {
+  if (isPlaying()) setPaused(true);
+  else if (session) openMenu();
+  else return false;
+  return true;
+}
+
 function hideCards(): void {
   for (const card of cards) card.hide();
-  home.hidden = true;
+  if (home) home.hidden = true;
 }
 
 function openMenu(): void {
@@ -92,15 +103,19 @@ function openMenu(): void {
   paused = false;
   hideCards();
   menu.show();
-  home.hidden = false;
+  if (home) home.hidden = false;
 }
 
 function startGame(): void {
   if (theme) openNight(createGame(theme.channels, Math.random));
 }
 
-function startNextNight(): void {
-  if (session) openNight(createNextNight(session.state, Math.random));
+async function startNextNight(): Promise<void> {
+  const finished = session;
+  if (!finished) return;
+  await platform.ads.betweenNights();
+  // The player may have left for the menu in the meantime.
+  if (session === finished) openNight(createNextNight(finished.state, Math.random));
 }
 
 function openNight(state: GameState): void {
@@ -121,6 +136,7 @@ function setPaused(value: boolean): void {
 
 function handle(event: GameEvent, { state, lineup, effects }: Session): void {
   audio.play(event);
+  platform.haptics.play(event);
   showEvent(effects, event, lineup);
   if (event.type !== 'nightCleared' && event.type !== 'gameOver') return;
 

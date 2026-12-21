@@ -21,26 +21,49 @@ interface Picture {
 
 const TYPES: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
 
-/** Kapten Kucing on a sunburst. All icons use a 100 unit square. */
+/** All icons use a 100 unit square. */
+function drawSunburst(p: ChibiPen): void {
+  p.rect(0, 0, 100, 100, '#ffd84d');
+  for (let i = 0; i < 8; i++) p.at(50, 54, () => p.poly([0, 0, 90, -18, 90, 18], '#ffb43a'), (i * TAU) / 8 + 0.2);
+}
+
+/** Kapten Kucing on a sunburst. */
 function drawIcon(ctx: CanvasRenderingContext2D, radius: number): void {
   const p = new ChibiPen(ctx);
   ctx.save();
   p.traceBox(0, 0, 100, 100, radius);
   ctx.clip();
-  p.rect(0, 0, 100, 100, '#ffd84d');
-  for (let i = 0; i < 8; i++) p.at(50, 54, () => p.poly([0, 0, 90, -18, 90, 18], '#ffb43a'), (i * TAU) / 8 + 0.2);
+  drawSunburst(p);
   ctx.restore();
-  p.at(50, 58, () => drawKaptenHead(p, 1, true), 0, 1.06);
+  p.at(50, 58, () => drawKaptenHead(p, 1, true), 0, radius >= 50 ? 0.86 : 1.06);
 }
 
-const icon = (file: string, size: number, radius: number): Picture => ({
+const square = (file: string, size: number, draw: (ctx: CanvasRenderingContext2D) => void): Picture => ({
   file,
   width: size,
   height: size,
   draw(ctx) {
     ctx.scale(size / 100, size / 100);
-    drawIcon(ctx, radius);
+    draw(ctx);
   },
+});
+
+const icon = (file: string, size: number, radius: number) => square(file, size, (ctx) => drawIcon(ctx, radius));
+
+const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+
+/** Android moves the two layers of the icon apart and cuts off a third, so Kapten stays small. */
+const androidIcons = Object.entries(DENSITIES).flatMap(([density, scale]) => {
+  const folder = `android/app/src/main/res/mipmap-${density}`;
+  return [
+    icon(`${folder}/ic_launcher.png`, 48 * scale, 22),
+    icon(`${folder}/ic_launcher_round.png`, 48 * scale, 50),
+    square(`${folder}/ic_launcher_background.png`, 108 * scale, (ctx) => drawSunburst(new ChibiPen(ctx))),
+    square(`${folder}/ic_launcher_foreground.png`, 108 * scale, (ctx) => {
+      const p = new ChibiPen(ctx);
+      p.at(50, 55, () => drawKaptenHead(p, 1, true), 0, 0.62);
+    }),
+  ];
 });
 
 /** Seven seconds into a night that plays itself. */
@@ -62,6 +85,7 @@ const screenshot = (file: string, create: CreateTheme, seed: number): Picture =>
 const PICTURES: readonly Picture[] = [
   icon('public/landing/favicon.png', 96, 24),
   icon('public/landing/apple-touch-icon.png', 180, 0),
+  ...androidIcons,
   {
     file: 'public/landing/share.jpg',
     width: 1200,
