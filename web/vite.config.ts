@@ -6,11 +6,27 @@ import brand from './brand.json';
 
 const root = import.meta.dirname;
 
-/** Fills {{name}}, {{slug}} and {{siteUrl}} in the HTML entries. deploy-cloudrun.ps1 sets SITE_URL. */
+/**
+ * The name as big letters for the landing page: one line per word, each painted three times (outline, white rim, colour)
+ * because an outline must stay behind every letter of its line.
+ */
+function logoHtml(): string {
+  const lines = [brand.name.split(' ')[0], brand.name.split(' ').slice(1).join(' ')].filter(Boolean);
+  const letters = (line: string) =>
+    [...line.toUpperCase()].map((letter, i) => `<i style="--i:${i}">${letter}</i>`).join('');
+  const layers = (line: string) =>
+    ['outline', 'rim', 'colour'].map((name) => `<b class="${name}">${letters(line)}</b>`);
+  const lineHtml = (line: string) =>
+    `<span class="logo-line" style="--n:${line.length}">${layers(line).join('')}</span>`;
+  return `<span class="logo" aria-hidden="true">${lines.map(lineHtml).join('')}</span>`;
+}
+
+/** Fills {{name}}, {{slug}}, {{logo}} and {{siteUrl}} in the HTML entries. deploy-cloudrun.ps1 sets SITE_URL. */
 function brandHtml(): Plugin {
   const values: Record<string, string> = {
     name: brand.name,
     slug: brand.slug,
+    logo: logoHtml(),
     siteUrl: (process.env.SITE_URL ?? '').replace(/\/+$/, ''),
   };
   return {
@@ -44,14 +60,23 @@ function gameAsIndex(outDir: string): Plugin {
   };
 }
 
-/** Theme folder names are internal. The build stops if one of them reaches a public file name. */
-function guardFileNames(): Plugin {
+/**
+ * One theme id is internal and must not reach anything we publish. The build swaps it for a public word in every file
+ * and stops if it still shows up in a file name.
+ */
+function hideInternalId(): Plugin {
+  const internal = /ghibli/gi;
+  const publicWord = 'pasarmalam';
   return {
-    name: 'guard-file-names',
+    name: 'hide-internal-id',
     apply: 'build',
+    enforce: 'post',
     generateBundle(_options, bundle) {
-      const leaked = Object.keys(bundle).filter((file) => /ghibli/i.test(file));
-      if (leaked.length > 0) this.error(`Internal theme id in public file names: ${leaked.join(', ')}`);
+      for (const [file, output] of Object.entries(bundle)) {
+        if (file.search(internal) >= 0) this.error(`Internal theme id in a public file name: ${file}`);
+        if (output.type === 'chunk') output.code = output.code.replace(internal, publicWord);
+        else if (typeof output.source === 'string') output.source = output.source.replace(internal, publicWord);
+      }
     },
   };
 }
@@ -66,7 +91,7 @@ export default defineConfig(({ mode }) => {
     appType: 'mpa',
     // public/ only holds landing page files, so the app bundle leaves it out.
     publicDir: forApp ? false : 'public',
-    plugins: [brandHtml(), cleanRoutes(), guardFileNames(), ...(forApp ? [gameAsIndex(outDir)] : [])],
+    plugins: [brandHtml(), cleanRoutes(), hideInternalId(), ...(forApp ? [gameAsIndex(outDir)] : [])],
     build: {
       outDir,
       rollupOptions: { input },

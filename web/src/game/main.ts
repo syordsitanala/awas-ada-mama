@@ -11,6 +11,7 @@ import { createLoop } from './engine/loop';
 import { loadBestScore, saveBestScore } from './engine/storage';
 import { createEffects, fadeEffects, showEvent, type Effects } from './render/effects';
 import type { Theme, ThemeChannel } from './render/theme';
+import { themedLineup } from './render/view';
 import { DEFAULT_THEME, THEMES } from './themes/registry';
 import { el } from './ui/dom';
 import { createMenu } from './ui/menu';
@@ -85,8 +86,7 @@ function startNextNight(): void {
 
 function openNight(state: GameState): void {
   if (!theme) return;
-  const { channels } = theme;
-  const lineup = state.lineup.flatMap((slot) => channels.filter((channel) => channel.id === slot.id));
+  const lineup = themedLineup(state, theme.channels);
   audio.unlock();
   hideCards();
   actions.length = 0;

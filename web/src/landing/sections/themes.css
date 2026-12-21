@@ -1,0 +1,64 @@
+/* One wall per theme. */
+.themes {
+  background: linear-gradient(#ffbccb 58%, #1b2447 0);
+}
+/* The text lies across both walls, so it gets a label of its own. */
+.themes .lead {
+  width: fit-content;
+  padding: 6px 20px 8px;
+  background: var(--card);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+}
+.theme-pair {
+  display: grid;
+  gap: 54px;
+  max-width: 1240px;
+  margin-top: 30px;
+}
+.theme-screen {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--page) center / cover;
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+}
+.theme-1 .theme-screen {
+  background-image: url('/landing/screen-chibi.webp');
+  outline: 9px solid #ff8a73;
+  box-shadow:
+    0 0 0 13px var(--ink),
+    0 8px 0 13px var(--ink);
+}
+.theme-screen canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.theme-screen canvas.is-live {
+  opacity: 1;
+}
+.theme-card {
+  padding: 0 13px;
+}
+.theme-text {
+  margin-top: 32px;
+  text-align: center;
+}
+.theme-text h3 {
+  font: 400 1.7rem/1.3 var(--display-font);
+}
+.theme-text p {
+  max-width: 28em;
+  margin: 4px auto 0;
+  text-wrap: balance;
+}
+
+@media (min-width: 860px) {
+  .themes {
+    background: linear-gradient(100deg, #ffbccb 50%, #1b2447 0);
+  }
+  .theme-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+  }
+}

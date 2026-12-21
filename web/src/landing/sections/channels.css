@@ -1,0 +1,132 @@
+/* The window of a TV shop at night. */
+.channels {
+  background: radial-gradient(ellipse 70% 46% at 50% 46%, #5a3a6c, #2a1a33 90%);
+  color: #fff;
+}
+.channels .sign {
+  color: var(--ink);
+}
+.tv-wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 14px;
+  max-width: 1180px;
+  margin-top: 30px;
+}
+.small-tv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 9px;
+  background: var(--tint);
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.4),
+    0 0 34px color-mix(in srgb, var(--tint) 45%, transparent);
+  color: var(--ink);
+}
+/* Feet. */
+.small-tv::before,
+.small-tv::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  width: 24px;
+  height: 11px;
+  background: var(--tint);
+  border: 4px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 7px 7px;
+}
+.small-tv::before {
+  left: 16%;
+}
+.small-tv::after {
+  right: 16%;
+}
+.small-tv canvas {
+  height: auto;
+  aspect-ratio: 212 / 150;
+  background: #5b3a63;
+  border-radius: 14px;
+}
+.label {
+  flex: 1;
+  padding: 7px 10px 9px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+}
+.label h3 {
+  font: 800 1.0625rem/1.2 var(--body-font);
+}
+.label p {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.effect {
+  display: inline-block;
+  padding: 0 9px 1px;
+  background: #ffd84d;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.role-study .effect {
+  background: #58b7f0;
+}
+.role-fun {
+  grid-column: 1 / -1;
+}
+.role-fun .label h3 {
+  font: 400 1.4rem/1.35 var(--display-font);
+}
+.role-fun .effect {
+  font: 800 0.9375rem/1.4 var(--body-font);
+  vertical-align: middle;
+}
+
+@media (min-width: 620px) {
+  .tv-wall {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 18px;
+  }
+  .role-fun {
+    flex-direction: row;
+    padding: 13px;
+  }
+  .role-fun canvas {
+    width: 60%;
+  }
+}
+@media (min-width: 1000px) {
+  .tv-wall {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .role-fun {
+    grid-area: span 2 / span 2;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 34px;
+  }
+  .role-fun canvas {
+    width: 100%;
+    border-radius: 24px;
+  }
+  .role-fun .label {
+    display: grid;
+    align-content: center;
+    padding: 12px 20px;
+  }
+  .role-fun .label h3 {
+    font-size: 2.1rem;
+  }
+  .role-fun .label p {
+    font-size: 1.25rem;
+  }
+}

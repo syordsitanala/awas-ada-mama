@@ -1,0 +1,39 @@
+.download {
+  --ray: #ffd15e;
+  background: #ffe28f;
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 26px;
+  margin-top: 32px;
+}
+.way {
+  width: min(100%, 420px);
+  padding: 22px 26px 26px;
+  background: var(--card);
+  border: 5px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 8px 0 var(--ink);
+}
+.way h3 {
+  color: var(--accent);
+  font: 400 1.6rem/1.3 var(--display-font);
+}
+.way .button {
+  margin-top: 16px;
+}
+.way h4 {
+  margin-top: 22px;
+  font: 800 1.0625rem/1.3 var(--body-font);
+}
+.way ol {
+  margin-top: 4px;
+  padding-left: 1.3em;
+  list-style: decimal;
+}
+.way li::marker {
+  font-weight: 800;
+}

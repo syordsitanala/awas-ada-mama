@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "tools/art.ts"]
 }

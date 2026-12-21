@@ -18,6 +18,8 @@ export interface FitOptions {
   readonly height: number;
   readonly minScale: number;
   readonly maxScale: number;
+  /** Lets the page show through. Off by default because opaque canvases draw faster. */
+  readonly alpha?: boolean;
 }
 
 const STAGE: FitOptions = { width: STAGE_WIDTH, height: STAGE_HEIGHT, minScale: 1, maxScale: 2 };
@@ -27,7 +29,7 @@ const STAGE: FitOptions = { width: STAGE_WIDTH, height: STAGE_HEIGHT, minScale: 
  * first size. Scale moves in quarter steps so dragging a window edge does not repaint the sprites on every pixel.
  */
 export function fitCanvas(canvas: HTMLCanvasElement, onResize: () => void, options = STAGE): FittedCanvas {
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d', { alpha: options.alpha ?? false });
   if (!ctx) throw new Error('Canvas 2D is not available');
   const surface = { ctx, scale: 0 };
 

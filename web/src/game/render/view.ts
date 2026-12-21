@@ -1,6 +1,12 @@
 import { hotFactor } from '../core/selectors';
+import type { GameState } from '../core/state';
 import { clamp, smooth } from './math';
 import type { GameView, ThemeChannel } from './theme';
+
+/** Tonight's channels with the names and colours of one theme. */
+export function themedLineup(state: GameState, channels: readonly ThemeChannel[]): ThemeChannel[] {
+  return state.lineup.flatMap((slot) => channels.filter((channel) => channel.id === slot.id));
+}
 
 export function currentChannel({ state, lineup }: GameView): ThemeChannel {
   return lineup[state.channel];

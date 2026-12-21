@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc -b",
     "test": "vitest run",
+    "art": "node tools/render-art.ts",
     "cap:sync": "npm run build:android && cap sync android",
     "android:open": "cap open android"
   },
