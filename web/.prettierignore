@@ -1,0 +1,6 @@
+dist
+dist-android
+android
+public
+package-lock.json
+tests/fixtures

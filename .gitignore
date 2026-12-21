@@ -1,0 +1,30 @@
+# Node / Web
+node_modules/
+web/dist/
+web/dist-android/
+web/.vite/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+
+# Android / Gradle (Capacitor)
+web/android/.gradle/
+web/android/build/
+web/android/app/build/
+web/android/local.properties
+web/android/.idea/
+web/android/app/src/main/assets/public/
+*.apk
+*.aab
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
