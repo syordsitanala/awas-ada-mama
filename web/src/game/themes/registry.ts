@@ -13,4 +13,5 @@ export const DEFAULT_THEME = 'chibi';
 /** The default theme ships with the game. Every other theme loads when a player picks it. */
 export const THEMES: readonly ThemeEntry[] = [
   { id: 'chibi', displayName: 'Chibi', load: () => Promise.resolve(createChibi) },
+  { id: 'ghibli', displayName: 'Pasar Malam', load: async () => (await import('./ghibli')).createGhibli },
 ];

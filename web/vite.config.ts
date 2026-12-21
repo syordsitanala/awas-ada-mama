@@ -60,22 +60,24 @@ function gameAsIndex(outDir: string): Plugin {
   };
 }
 
-/**
- * One theme id is internal and must not reach anything we publish. The build swaps it for a public word in every file
- * and stops if it still shows up in a file name.
- */
+/** One theme id is internal and must not reach anything we publish. */
+const INTERNAL_ID = /ghibli/gi;
+const PUBLIC_WORD = 'pasarmalam';
+
+/** Build output is named after folders, so the internal id would end up in URLs. */
+const outputName = (name = '') => (name.search(INTERNAL_ID) >= 0 ? PUBLIC_WORD : '[name]');
+
+/** Swaps the id for the public word in every file, and stops the build if a file name still has it. */
 function hideInternalId(): Plugin {
-  const internal = /ghibli/gi;
-  const publicWord = 'pasarmalam';
   return {
     name: 'hide-internal-id',
     apply: 'build',
     enforce: 'post',
     generateBundle(_options, bundle) {
       for (const [file, output] of Object.entries(bundle)) {
-        if (file.search(internal) >= 0) this.error(`Internal theme id in a public file name: ${file}`);
-        if (output.type === 'chunk') output.code = output.code.replace(internal, publicWord);
-        else if (typeof output.source === 'string') output.source = output.source.replace(internal, publicWord);
+        if (file.search(INTERNAL_ID) >= 0) this.error(`Internal theme id in a public file name: ${file}`);
+        if (output.type === 'chunk') output.code = output.code.replace(INTERNAL_ID, PUBLIC_WORD);
+        else if (typeof output.source === 'string') output.source = output.source.replace(INTERNAL_ID, PUBLIC_WORD);
       }
     },
   };
@@ -94,7 +96,13 @@ export default defineConfig(({ mode }) => {
     plugins: [brandHtml(), cleanRoutes(), hideInternalId(), ...(forApp ? [gameAsIndex(outDir)] : [])],
     build: {
       outDir,
-      rollupOptions: { input },
+      rollupOptions: {
+        input,
+        output: {
+          chunkFileNames: ({ name }) => `assets/${outputName(name)}-[hash].js`,
+          assetFileNames: ({ names }) => `assets/${outputName(names[0])}-[hash][extname]`,
+        },
+      },
     },
     server: { port: 5173 },
     test: { include: ['tests/**/*.test.ts'] },

@@ -1,6 +1,7 @@
 /** Runs in the browser. Draws every picture we ship with the game's own art and hands it to render-art.ts. */
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../src/game/engine/canvas';
 import { TAU } from '../src/game/render/math';
+import type { CreateTheme } from '../src/game/render/theme';
 import { createDemo } from '../src/landing/demo';
 import { createChibi } from '../src/game/themes/chibi';
 import { drawKaptenHead } from '../src/game/themes/chibi/characters/kapten';
@@ -8,6 +9,8 @@ import { drawKeyVisual } from '../src/game/themes/chibi/keyvisual';
 import { FONTS } from '../src/game/themes/chibi/palette';
 import { ChibiPen } from '../src/game/themes/chibi/pen';
 import { drawTvSet } from '../src/game/themes/chibi/props';
+import { createGhibli } from '../src/game/themes/ghibli';
+import { FONTS as NIGHT_FONTS } from '../src/game/themes/ghibli/palette';
 
 interface Picture {
   readonly file: string;
@@ -40,6 +43,22 @@ const icon = (file: string, size: number, radius: number): Picture => ({
   },
 });
 
+/** Seven seconds into a night that plays itself. */
+const screenshot = (file: string, create: CreateTheme, seed: number): Picture => ({
+  file,
+  width: STAGE_WIDTH,
+  height: STAGE_HEIGHT,
+  draw(ctx, scale) {
+    const theme = create({ surface: { ctx, scale }, calm: false });
+    const demo = createDemo(theme.channels, seed);
+    theme.prepare();
+    for (let t = 0; t < 7; t += 0.05) {
+      demo.advanceTo(t);
+      demo.draw(theme, t);
+    }
+  },
+});
+
 const PICTURES: readonly Picture[] = [
   icon('public/landing/favicon.png', 96, 24),
   icon('public/landing/apple-touch-icon.png', 180, 0),
@@ -59,22 +78,11 @@ const PICTURES: readonly Picture[] = [
       });
     },
   },
-  {
-    file: 'public/landing/screen-chibi.webp',
-    width: STAGE_WIDTH,
-    height: STAGE_HEIGHT,
-    draw(ctx, scale) {
-      const theme = createChibi({ surface: { ctx, scale }, calm: false });
-      const demo = createDemo(theme.channels, 21);
-      theme.prepare();
-      demo.advanceTo(0);
-      for (let t = 0; t < 7; t += 0.05) demo.advanceTo(t);
-      demo.draw(theme, 7);
-    },
-  },
+  screenshot('public/landing/screen-chibi.webp', createChibi, 21),
+  screenshot('public/landing/screen-pasar-malam.webp', createGhibli, 21),
 ];
 
-await Promise.all(FONTS.map((font) => document.fonts.load(font)));
+await Promise.all([...FONTS, ...NIGHT_FONTS].map((font) => document.fonts.load(font)));
 for (const { file, width, height, draw } of PICTURES) {
   const canvas = document.createElement('canvas');
   canvas.width = width;

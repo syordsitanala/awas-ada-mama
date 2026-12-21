@@ -30,6 +30,19 @@
     0 0 0 13px var(--ink),
     0 8px 0 13px var(--ink);
 }
+/* The dark wall is a night outside: wood, lamp light and cream letters. */
+.theme-2 .theme-screen {
+  background-image: url('/landing/screen-pasar-malam.webp');
+  border-color: #2a1a1b;
+  border-radius: 14px;
+  outline: 9px solid #7a5238;
+  box-shadow:
+    0 0 0 13px #2a1a1b,
+    0 0 70px 26px rgb(242 176 74 / 0.32);
+}
+.theme-2 .theme-text {
+  color: #ffe9b8;
+}
 .theme-screen canvas {
   opacity: 0;
   transition: opacity 0.4s;

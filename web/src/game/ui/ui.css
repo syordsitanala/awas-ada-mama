@@ -113,6 +113,48 @@ b {
   border: var(--key-border);
   border-radius: 0.7em;
 }
+.theme-picker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 0.8em;
+}
+.theme-label {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.theme-option {
+  position: relative;
+}
+.theme-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme-option span {
+  display: block;
+  padding: 0.16em 0.9em;
+  font-size: 0.9em;
+  background: var(--key);
+  border: var(--key-border);
+  border-radius: 0.8em;
+}
+.theme-option input:checked + span {
+  color: var(--button-ink);
+  background: var(--button);
+}
+.theme-option input:focus-visible + span {
+  outline: 0.18em solid var(--focus);
+  outline-offset: 0.12em;
+}
+.theme-status:not(:empty) {
+  font-size: 0.8em;
+}
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -160,7 +202,11 @@ b {
   box-shadow: var(--button-shadow);
   cursor: pointer;
 }
-.button:active {
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.button:active:not(:disabled) {
   transform: translateY(0.2em);
   box-shadow: none;
 }

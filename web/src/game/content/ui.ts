@@ -35,6 +35,11 @@ export const UI = {
     note: 'PR harus 100% sebelum jam 21:00. Makin lama tahan di Kapten Kucing, Seru naik makin cepat (sampai x3). Pas Adegan Seru, naiknya dobel.',
     home: 'Ke halaman depan',
   },
+  themes: {
+    label: 'Tema',
+    loading: 'Memuat\u2026',
+    failed: 'Gagal memuat. Coba lagi.',
+  },
   pause: {
     title: 'Jeda',
     hint: ['Tekan ', { bold: 'P' }, ' atau ', { bold: 'Esc' }, ' buat lanjut.'],

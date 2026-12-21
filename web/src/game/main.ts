@@ -39,7 +39,7 @@ const actions: PlayerAction[] = [];
 
 const { surface } = fitCanvas(canvas, () => theme?.prepare());
 
-const menu = createMenu({ onStart: startGame });
+const menu = createMenu({ themes: THEMES, theme: DEFAULT_THEME, onPickTheme: useTheme, onStart: startGame });
 const pause = createPause({ onResume: () => setPaused(false), onQuit: openMenu });
 const clearCard = createClearCard(startNextNight);
 const overCard = createOverCard(startGame, openMenu);

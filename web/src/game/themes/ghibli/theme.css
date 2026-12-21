@@ -1,0 +1,46 @@
+@import '@fontsource/sansita-swashed/latin-800.css';
+@import '@fontsource/zen-maru-gothic/latin-700.css';
+
+[data-theme='ghibli'] {
+  --page: #11172e;
+  --ink: #4b3226;
+  --muted: #7a5f4b;
+  --accent: #a8322d;
+  --focus: #2f5d62;
+  --dim: rgba(17, 22, 48, 0.62);
+
+  --body-font: 'Zen Maru Gothic', ui-rounded, system-ui, sans-serif;
+  --display-font: 'Sansita Swashed', 'Zen Maru Gothic', system-ui, sans-serif;
+  --body-weight: 700;
+  --bold-weight: 700;
+  --display-weight: 800;
+
+  --stage-radius: 10px;
+  --stage-shadow: 0 0 0 5px #6b4630, 0 0 0 7px #2a1a1b;
+
+  --card: linear-gradient(#fdf5e2, #f4e4c0);
+  --card-border: 0.18em solid #6b4630;
+  --card-radius: 0.75em;
+  --card-shadow: 0 0 0 0.12em #2a1a1b, 0 0.7em 2em rgba(10, 12, 30, 0.6);
+  --key: #ecd9ae;
+  --key-border: 0.1em solid #b08a5c;
+  --star: #e79a2c;
+  --star-off: #dcc9a2;
+
+  --button: linear-gradient(#ffcd70, #eda13d);
+  --button-ink: #3c2419;
+  --button-border: 0.13em solid #6b4630;
+  --button-shadow: 0 0.2em 0 #6b4630;
+  --ghost: #f6e8c8;
+  --icon-border: 2px solid #6b4630;
+  --icon-shadow: 0 2px 6px rgba(10, 12, 30, 0.5);
+}
+/* The logo and the menu share the left side. The wheel needs the rest of the sky. */
+[data-theme='ghibli'] .overlay-title {
+  place-items: end start;
+  padding: 0 0 1.1em 2.4em;
+}
+[data-theme='ghibli'] .overlay-title .card {
+  width: 43.5%;
+  padding: 0.7em 1em 0.8em;
+}

@@ -28,3 +28,6 @@ web/android/app/src/main/assets/public/
 Thumbs.db
 .vscode/
 .idea/
+
+# Study material with film stills. Never commit or ship it.
+/josh konsep */
