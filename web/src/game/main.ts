@@ -1,0 +1,155 @@
+import './ui/ui.css';
+import { UI } from './content/ui';
+import type { GameEvent } from './core/events';
+import { createGame, createNextNight, type GameState } from './core/state';
+import { step } from './core/step';
+import type { PlayerAction } from './core/systems/channels';
+import { createAudio } from './engine/audio';
+import { fitCanvas } from './engine/canvas';
+import { bindInput } from './engine/input';
+import { createLoop } from './engine/loop';
+import { loadBestScore, saveBestScore } from './engine/storage';
+import { createEffects, fadeEffects, showEvent, type Effects } from './render/effects';
+import type { Theme, ThemeChannel } from './render/theme';
+import { DEFAULT_THEME, THEMES } from './themes/registry';
+import { el } from './ui/dom';
+import { createMenu } from './ui/menu';
+import { createMuteButton } from './ui/muteButton';
+import { createPause } from './ui/pause';
+import { createClearCard, createOverCard } from './ui/results';
+
+/** One night in progress, or its result. There is none while the menu is open. */
+interface Session {
+  readonly state: GameState;
+  readonly lineup: readonly ThemeChannel[];
+  readonly effects: Effects;
+}
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const audio = createAudio();
+const canvas = el('canvas');
+canvas.setAttribute('aria-label', UI.canvas);
+
+let theme: Theme | null = null;
+let session: Session | null = null;
+let paused = false;
+let best = loadBestScore();
+const actions: PlayerAction[] = [];
+
+const { surface } = fitCanvas(canvas, () => theme?.prepare());
+
+const menu = createMenu({ onStart: startGame });
+const pause = createPause({ onResume: () => setPaused(false), onQuit: openMenu });
+const clearCard = createClearCard(startNextNight);
+const overCard = createOverCard(startGame, openMenu);
+const cards = [menu, pause, clearCard, overCard];
+const mute = createMuteButton((muted) => audio.setMuted(muted));
+
+const stage = el('div', 'stage', canvas, mute, ...cards.map((card) => card.element));
+document.querySelector('#game')?.append(el('div', 'stage-area', stage));
+
+bindInput(canvas, {
+  isPlaying,
+  onAction(action) {
+    audio.unlock();
+    actions.push(action);
+  },
+  onPauseKey() {
+    if (isPlaying()) setPaused(true);
+    else if (paused) setPaused(false);
+  },
+});
+
+function isPlaying(): boolean {
+  return session?.state.mode === 'play' && !paused;
+}
+
+function hideCards(): void {
+  for (const card of cards) card.hide();
+}
+
+function openMenu(): void {
+  session = null;
+  paused = false;
+  hideCards();
+  menu.show();
+}
+
+function startGame(): void {
+  if (theme) openNight(createGame(theme.channels, Math.random));
+}
+
+function startNextNight(): void {
+  if (session) openNight(createNextNight(session.state, Math.random));
+}
+
+function openNight(state: GameState): void {
+  if (!theme) return;
+  const { channels } = theme;
+  const lineup = state.lineup.flatMap((slot) => channels.filter((channel) => channel.id === slot.id));
+  audio.unlock();
+  hideCards();
+  actions.length = 0;
+  paused = false;
+  session = { state, lineup, effects: createEffects() };
+}
+
+function setPaused(value: boolean): void {
+  paused = value;
+  if (paused) pause.show();
+  else pause.hide();
+}
+
+function handle(event: GameEvent, { state, lineup, effects }: Session): void {
+  audio.play(event);
+  showEvent(effects, event, lineup);
+  if (event.type !== 'nightCleared' && event.type !== 'gameOver') return;
+
+  if (state.score > best) {
+    best = state.score;
+    saveBestScore(best);
+  }
+  if (event.type === 'nightCleared') clearCard.show(state);
+  else overCard.show(state, event.reason, best);
+}
+
+function frame(dt: number, time: number): void {
+  if (!theme) return;
+  if (session && isPlaying()) {
+    const events = step(session.state, actions.splice(0), dt, Math.random);
+    fadeEffects(session.effects, dt);
+    for (const event of events) handle(event, session);
+  }
+
+  const { ctx, scale } = surface;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if (!session) theme.drawScreen('title', time);
+  else if (session.state.mode === 'play') theme.drawGame(session, time);
+  else theme.drawScreen(session.state.mode, time);
+}
+
+/** Canvas text needs its fonts ready before the sprites are painted. A slow font does not block the game. */
+async function loadFonts(fonts: readonly string[]): Promise<void> {
+  const timeout = new Promise((resolve) => setTimeout(resolve, 2500));
+  await Promise.race([Promise.allSettled(fonts.map((font) => document.fonts.load(font))), timeout]);
+}
+
+async function useTheme(id: string): Promise<void> {
+  const entry = THEMES.find((candidate) => candidate.id === id);
+  if (!entry) throw new Error(`Unknown theme: ${id}`);
+  const create = await entry.load();
+  const next = create({ surface, calm });
+  await loadFonts(next.fonts);
+  next.prepare();
+  theme?.dispose();
+  theme = next;
+  document.documentElement.dataset.theme = id;
+}
+
+async function start(): Promise<void> {
+  await useTheme(DEFAULT_THEME);
+  openMenu();
+  createLoop(frame).start();
+}
+
+void start();

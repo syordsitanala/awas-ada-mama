@@ -6,6 +6,6 @@ export function currentRole(state: GameState): ChannelRole {
 }
 
 /** Fun and points count double during Adegan Seru. */
-export function hotFactor(state: GameState): number {
+export function hotFactor(state: Pick<GameState, 'hotScene'>): number {
   return state.hotScene.on ? RULES.hotScene.factor : 1;
 }

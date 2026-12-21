@@ -1,0 +1,42 @@
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/mochiy-pop-one/latin-400.css';
+
+[data-theme='chibi'] {
+  --page: #2a1a33;
+  --ink: #3b2440;
+  --muted: #6d5269;
+  --accent: #d92f4c;
+  --focus: #e8425a;
+  --dim: rgba(59, 36, 64, 0.5);
+
+  --body-font: 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --display-font: 'Mochiy Pop One', 'Baloo 2', system-ui, sans-serif;
+  --body-weight: 600;
+  --bold-weight: 800;
+  --display-weight: 400;
+
+  --stage-radius: 18px;
+  --stage-shadow: 0 0 0 4px #fff8ea;
+
+  --card: #fff8ea;
+  --card-border: 0.2em solid #3b2440;
+  --card-radius: 1.5em;
+  --card-shadow: 0 0.36em 0 #3b2440;
+  --key: #ffe3ea;
+  --key-border: 0.14em solid #3b2440;
+  --star: #ffb81f;
+  --star-off: #e3d3c1;
+
+  --button: #ffd84d;
+  --button-ink: #3b2440;
+  --button-border: 0.15em solid #3b2440;
+  --button-shadow: 0 0.26em 0 #3b2440;
+  --ghost: #fff;
+  --icon-border: 2px solid #3b2440;
+  --icon-shadow: 0 2px 0 #3b2440;
+}
+[data-theme='chibi'] .overlay-title {
+  align-items: end;
+  padding-bottom: 1.2em;
+}
