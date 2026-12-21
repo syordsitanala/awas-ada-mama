@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { paintBoard } from './board';
 import { mix, type Box, type Brush } from './brush';
 import { CREAM, PAPER } from './palette';
@@ -52,7 +53,7 @@ export function paintSideboard(b: Brush, p: CelPen): void {
   // The biscuit tin that never holds biscuits.
   p.box(702, 384, 56, 30, 3, '#4d7a80');
   p.rect(702, 390, 56, 14, '#d9c08a');
-  p.text('BISKUIT', 730, 401, 10, '#4b3226');
+  p.text(ROOM_TEXT.tin.label, 730, 401, 10, '#4b3226');
   p.box(700, 380, 60, 7, 2.5, '#6b979a');
   p.rect(704, 408, 52, 3, 'rgba(20,12,20,.3)');
   for (const [x, w, h, color] of [

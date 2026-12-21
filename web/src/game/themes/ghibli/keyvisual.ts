@@ -1,11 +1,12 @@
 import { LOGO_LINES } from '../../content/ui';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { mod } from '../../render/math';
+import { onTwos } from '../../render/pose';
 import type { Screen } from '../../render/theme';
 import { paintGlow } from './brush';
 import { drawTinyKid } from './characters/kid';
 import { DOORWAY } from './house';
-import { onTwos, type Wind } from './motion';
+import type { Wind } from './wind';
 import { AMBER, CREAM, LINE } from './palette';
 import type { CelPen } from './pen';
 import { TITLE_HOUSE, TITLE_WHEEL, type Scenery } from './scenery';

@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { BLUE, CREAM, INK, PAJAMA, RED, TRIM, WHITE, WOOD, YELLOW } from './palette';
 import type { ChibiPen } from './pen';
@@ -92,9 +93,9 @@ function paintWindow(p: ChibiPen): void {
 function paintCalendar(p: ChibiPen): void {
   p.box(292, 130, 64, 80, 7, CREAM, INK, 2.8);
   p.box(292, 130, 64, 22, 7, '#ff6b6b', INK, 2.8);
-  p.text('SENIN', 324, 147, 14, WHITE);
-  p.text('13', 324, 185, 34, INK);
-  p.text('ulangan!', 324, 202, 13, RED);
+  p.text(ROOM_TEXT.calendar.day, 324, 147, 14, WHITE);
+  p.text(ROOM_TEXT.calendar.date, 324, 185, 34, INK);
+  p.text(ROOM_TEXT.calendar.note, 324, 202, 13, RED);
 }
 
 function paintSchoolBag(p: ChibiPen): void {
@@ -134,8 +135,8 @@ function paintSideboard(p: ChibiPen): void {
   p.box(618, 364, 252, 52, 8, '#7a4330', INK, 2.8);
   p.box(634, 376, 72, 38, 8, '#e8425a', INK, 2.6);
   p.box(630, 371, 80, 10, 4, YELLOW, INK, 2.4);
-  p.text('BISKUIT', 670, 396, 13, WHITE);
-  p.text('(rengginang)', 670, 409, 10.5, '#ffe9a8');
+  p.text(ROOM_TEXT.tin.label, 670, 396, 13, WHITE);
+  p.text(ROOM_TEXT.tin.truth, 670, 409, 10.5, '#ffe9a8');
   p.box(722, 380, 13, 34, 2, BLUE, INK, 2.2);
   p.box(736, 374, 13, 40, 2, YELLOW, INK, 2.2);
   p.box(750, 382, 13, 32, 2, '#86d684', INK, 2.2);

@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { TAU } from '../../render/math';
 import { drawTvPicture } from './tv';
 import { CREAM, INK, WHITE, WOOD, YELLOW } from './palette';
@@ -73,7 +74,7 @@ export function drawTable(p: ChibiPen): void {
   p.poly([450, 397, 498, 397, 506, 415, 446, 415], WHITE, INK, 2.2);
   p.line([408, 403, 442, 403], '#8fb8e6', 1.8);
   p.line([404, 409, 440, 409], '#8fb8e6', 1.8);
-  p.text('PR', 476, 412, 14, '#d92f4c');
+  p.text(ROOM_TEXT.book, 476, 412, 14, '#d92f4c');
   p.line([540, 380, 547, 360], INK, 5);
   p.line([540, 380, 547, 360], '#ff6f8f', 2.4);
   p.box(526, 376, 23, 34, 5, '#dd8a35', INK, 2.6);

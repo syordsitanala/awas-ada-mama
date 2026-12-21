@@ -1,0 +1,49 @@
+@import '@fontsource/cherry-bomb-one/latin-400.css';
+@import '@fontsource/mali/latin-600.css';
+@import '@fontsource/mali/latin-700.css';
+
+[data-theme='mungil'] {
+  --page: #f6dfe0;
+  --ink: #5b4650;
+  --muted: #866a70;
+  --accent: #d94a62;
+  --focus: #4d8fc4;
+  --dim: rgba(91, 70, 80, 0.42);
+
+  --body-font: 'Mali', ui-rounded, 'Comic Sans MS', system-ui, sans-serif;
+  --display-font: 'Cherry Bomb One', 'Mali', ui-rounded, system-ui, sans-serif;
+  --body-weight: 600;
+  --bold-weight: 700;
+  --display-weight: 400;
+
+  --stage-radius: 26px;
+  --stage-shadow: 0 0 0 4px #fffaf1, 0 0 0 6px #5b4650;
+
+  --card: #fffaf1;
+  --card-border: 0.14em solid #5b4650;
+  --card-radius: 1.8em 1.6em 1.9em 1.5em;
+  --card-shadow: 0.24em 0.34em 0 #cfc5f2;
+  --key: #e4f3ea;
+  --key-border: 0.1em solid #5b4650;
+  --star: #ffc94d;
+  --star-off: #eadfd6;
+
+  --button: #f9b3c1;
+  --button-ink: #4b3841;
+  --button-border: 0.12em solid #5b4650;
+  --button-shadow: 0.1em 0.24em 0 #5b4650;
+  --ghost: #fff;
+  --icon-border: 2px solid #5b4650;
+  --icon-shadow: 1px 2px 0 #cfc5f2;
+
+  /* The left side has the logo and the menu, the right side has the picture. */
+  --title-place: end start;
+  --title-padding: 0 0 1.1em 1.9em;
+  --title-card: 48%;
+
+  --pad: #5a9676;
+  --pad-border: 3px solid #5b4650;
+  --pad-key: #fffaf1;
+  --pad-ink: #5b4650;
+  --pad-on: #f9b3c1;
+}

@@ -12,7 +12,7 @@ web/
     content/               every Indonesian text: shows, dialogue, TV captions, UI copy
     engine/                loop, input, audio, canvas size, seeded random numbers, storage
     render/                the theme contract, and helpers that every theme uses
-    themes/                chibi/ and ghibli/ (shown as "Pasar Malam"), and registry.ts
+    themes/                chibi/, ghibli/ (shown as "Pasar Malam"), mungil/, and registry.ts
     ui/                    HTML on top of the canvas: menu, pause, results, theme picker, touch pad
     platform/              what differs between website and app: haptics, back button, ads
   src/landing/             the landing page; borrows drawing code from the themes
@@ -63,8 +63,9 @@ The game opens in `DEFAULT_THEME`, which is part of the main bundle. Other theme
 The id `ghibli` is internal. Players only ever see "Pasar Malam", and the build replaces the id with `pasarmalam` in all
 files and file names (`hideInternalId` in `vite.config.ts`). It stops with an error if a file name still has it.
 
-Backgrounds are painted into sprites in `prepare()` and copied every frame. That keeps a frame of the detailed theme at
-about 5 ms on a CPU slowed down four times. `prepare()` runs again when the size or pixel density changes.
+Backgrounds are painted into sprites in `prepare()` and copied every frame. That keeps a frame of the most detailed
+theme, Pasar Malam, at about 5 ms on a CPU slowed down four times. `prepare()` runs again when the size or
+pixel density changes.
 
 ## Website and app
 

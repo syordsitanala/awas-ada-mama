@@ -30,5 +30,5 @@ function createThemeCard({ id, displayName, load }: ThemeEntry, index: number, d
 /** Every theme shows the same night at the same moment. */
 export function mountThemes(): void {
   const demo = createDemo(CHANNELS, 8);
-  document.querySelector('#theme-pair')?.append(...THEMES.map((entry, index) => createThemeCard(entry, index, demo)));
+  document.querySelector('#theme-list')?.append(...THEMES.map((entry, index) => createThemeCard(entry, index, demo)));
 }

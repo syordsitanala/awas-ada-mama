@@ -1,7 +1,8 @@
+import { ROOM_TEXT } from '../../content/room';
 import { TAU } from '../../render/math';
 import { paintSprite, type Sprite } from '../../render/sprite';
 import { Brush } from './brush';
-import type { Wind } from './motion';
+import type { Wind } from './wind';
 import { LINE, PAPER } from './palette';
 import type { CelPen } from './pen';
 
@@ -58,7 +59,7 @@ export function drawTable(p: CelPen, sprite: Sprite, t: number, wind: Wind): voi
     p.line([409 - i * 3, 403.5 + i * 3.6, 440 - i, 403.5 + i * 3.6], '#8fa6b4', 1);
     p.line([456, 403.5 + i * 3.6, 474 + i * 3, 403.5 + i * 3.6], '#8fa6b4', 1);
   }
-  p.text('PR', 485, 411, 10, '#a8322d');
+  p.text(ROOM_TEXT.book, 485, 411, 10, '#a8322d');
   // Fried bananas on an enamel plate.
   p.oval(379, 411, 16, 5.6, '#dfe5dc', LINE, 1.3);
   p.oval(379, 410, 12, 3.6, '#b9c6c2');

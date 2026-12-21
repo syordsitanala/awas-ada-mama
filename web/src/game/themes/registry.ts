@@ -14,4 +14,5 @@ export const DEFAULT_THEME = 'chibi';
 export const THEMES: readonly ThemeEntry[] = [
   { id: 'chibi', displayName: 'Chibi', load: () => Promise.resolve(createChibi) },
   { id: 'ghibli', displayName: 'Pasar Malam', load: async () => (await import('./ghibli')).createGhibli },
+  { id: 'mungil', displayName: 'Mungil', load: async () => (await import('./mungil')).createMungil },
 ];

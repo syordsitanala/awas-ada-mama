@@ -125,9 +125,10 @@ b {
 .theme-picker {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.4em;
   margin: 0 0 0.8em;
 }
 .theme-label {
@@ -147,8 +148,9 @@ b {
 }
 .theme-option span {
   display: block;
-  padding: 0.16em 0.9em;
+  padding: 0.16em 0.75em;
   font-size: 0.9em;
+  white-space: nowrap;
   background: var(--key);
   border: var(--key-border);
   border-radius: 0.8em;

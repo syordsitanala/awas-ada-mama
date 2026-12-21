@@ -5,7 +5,7 @@ import type { DoorPose } from '../../render/view';
 import { drawMom } from './characters/mom';
 import type { MomPose } from './characters/momPoses';
 import { paintDoorLeaf, paintHallway } from './doorLeaf';
-import type { Wind } from './motion';
+import type { Wind } from './wind';
 import { LINE, PAPER } from './palette';
 import { CelPen } from './pen';
 import { DOOR, FLOOR } from './room';

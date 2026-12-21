@@ -11,7 +11,8 @@ One repo ships three things:
 | `/play`                       | The game in the browser                       |
 | `/download/ganti-saluran.apk` | Android app that opens straight into the game |
 
-There is no backend. The game runs fully offline and has two themes: Chibi (default) and Pasar Malam.
+There is no backend. The game runs fully offline and has three themes: Chibi (default), Pasar Malam and
+Mungil.
 
 ## Start
 
@@ -76,4 +77,4 @@ domain is a one-time step of its own. Cloud Run's built-in
 ## More
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code fits together
-- [docs/ADD_A_THEME.md](docs/ADD_A_THEME.md): how to build a third theme
+- [docs/ADD_A_THEME.md](docs/ADD_A_THEME.md): how to build another theme

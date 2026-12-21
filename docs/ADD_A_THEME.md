@@ -25,8 +25,13 @@ Copy `src/game/themes/chibi` to `src/game/themes/wayang`, rename `createChibi` a
 | `keyvisual.ts` | The pictures behind the menu and both result cards                             |
 | `theme.css`    | Fonts and the look of the HTML cards                                           |
 
-`themes/ghibli` (shown as "Pasar Malam") has the same layout and more to copy from: painted backgrounds, characters that
-ease between poses (`motion.ts`), and one wind that moves everything.
+The other two themes have the same layout and more to copy from:
+
+- `themes/ghibli` (shown as "Pasar Malam"): painted backgrounds, and one wind that moves everything.
+- `themes/mungil`: a pencil line that trembles (`pen.ts`), watercolour (`wash.ts`), and moods written as data
+  (`characters/kidPoses.ts`).
+
+In both, characters ease from pose to pose with `PoseRig` from `render/pose.ts`.
 
 ## 2. Keep the contract
 
@@ -49,7 +54,8 @@ export const createWayang: CreateTheme = ({ surface, calm }) => ({
 - `prepare()` runs before the first frame, and again when the size or pixel density changes. Paint everything that stands
   still here, with `paintSprite(width, height, surface.scale, paint)`. Read `surface.scale` inside `prepare()`: it changes.
 - Never paint a detailed background per frame. The goal is 60 fps on a mid-range Android phone. On a desktop CPU slowed
-  down four times in Chrome's dev tools, `drawGame` takes about 3 ms in Chibi and 5 ms in Pasar Malam: stay near that.
+  down four times in Chrome's dev tools, `drawGame` takes 2 to 3 ms in Chibi and Mungil, and 4 to 5 ms in Pasar
+  Malam: stay near that.
   Avoid `ctx.filter` and `shadowBlur`.
 - `t` is a clock in seconds that never stops, not even while the game is paused. Two calls can lie far apart, so treat a
   big jump as a fresh start.
@@ -142,8 +148,9 @@ In `src/game/themes/registry.ts`:
 1. `THEME_BLURBS` in `src/landing/copy.ts`: one or two sentences, by theme id.
 2. A picture for before the live preview starts: add a `screenshot(...)` line and the fonts to `tools/art.ts`, then run
    `npm run art`.
-3. `src/landing/sections/themes.css`: `.theme-3` with that picture and a frame. The heading says "Dua tema" and the
-   section has one wall per theme, so change both for three.
+3. `src/landing/sections/themes.css`: `--wall-4`, and `.theme-4` with that picture and a frame. On wide screens the walls
+   and the grid count on three themes, so change both for four.
+4. `index.html`: the heading and the remote say "Tiga tema".
 
 ## 8. Check it
 

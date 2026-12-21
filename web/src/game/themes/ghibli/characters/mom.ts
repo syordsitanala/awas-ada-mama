@@ -1,6 +1,6 @@
 import { TAU } from '../../../render/math';
 import { paintGlow, type Shape } from '../brush';
-import type { Wind } from '../motion';
+import type { Wind } from '../wind';
 import { AMBER, LINE } from '../palette';
 import type { CelPen } from '../pen';
 import { drawFace } from './face';

@@ -1,6 +1,6 @@
 import { TV_TEXT } from '../../../content/tv';
 import { TAU } from '../../../render/math';
-import { onTwos } from '../motion';
+import { onTwos } from '../../../render/pose';
 import { AMBER, LINE, PAPER } from '../palette';
 import type { CelPen } from '../pen';
 import { drawLayer, SCREEN_HEIGHT, SCREEN_WIDTH, type Layer, type Show } from './show';

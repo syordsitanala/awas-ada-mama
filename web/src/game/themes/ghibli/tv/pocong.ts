@@ -1,8 +1,8 @@
 import { TV_TEXT } from '../../../content/tv';
 import { TAU } from '../../../render/math';
+import { onTwos } from '../../../render/pose';
 import type { Shape } from '../brush';
 import { CALM, drawFace, type Expression } from '../characters/face';
-import { onTwos } from '../motion';
 import { paintBananaLeaf, paintFoliage } from '../nature';
 import { CREAM, LINE } from '../palette';
 import type { CelPen } from '../pen';

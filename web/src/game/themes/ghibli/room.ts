@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { paintBoard } from './board';
 import { Brush, mix } from './brush';
@@ -189,9 +190,9 @@ function paintRightCorner(b: Brush, p: CelPen): void {
   p.rect(901, 178, 48, 58, 'rgba(24,14,22,.4)');
   p.rect(899, 175, 48, 58, '#e6d8b6');
   p.rect(899, 175, 48, 13, TEAL);
-  p.text('SENIN', 923, 185, 9.5, PAPER);
-  p.text('13', 923, 216, 25, '#4b3226');
-  p.text('ulangan!', 923, 228, 9.5, '#8d5a3c');
+  p.text(ROOM_TEXT.calendar.day, 923, 185, 9.5, PAPER);
+  p.text(ROOM_TEXT.calendar.date, 923, 216, 25, '#4b3226');
+  p.text(ROOM_TEXT.calendar.note, 923, 228, 9.5, '#8d5a3c');
 
   p.line([930, 262, 912, 404], '#33262c', 3.4);
   b.area(

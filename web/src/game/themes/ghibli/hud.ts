@@ -5,7 +5,7 @@ import { clamp, withAlpha } from '../../render/math';
 import type { Sprite } from '../../render/sprite';
 import type { GameView } from '../../render/theme';
 import { clock, comboView, currentChannel } from '../../render/view';
-import type { Wind } from './motion';
+import type { Wind } from './wind';
 import { AMBER, CREAM, LINE, PAPER, RED } from './palette';
 import type { CelPen } from './pen';
 import { drawSign, LANTERN, WHEEL_MARK, type Signs } from './signs';

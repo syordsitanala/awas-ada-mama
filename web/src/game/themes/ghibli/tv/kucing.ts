@@ -1,10 +1,10 @@
 import { TV_TEXT } from '../../../content/tv';
 import { mod } from '../../../render/math';
+import { onTwos } from '../../../render/pose';
 import { drawKapten } from '../characters/kapten';
 import { paintCloud } from '../nature';
 import { AMBER, CREAM, LEAF, LINE, PAPER, RED } from '../palette';
 import type { CelPen } from '../pen';
-import { onTwos } from '../motion';
 import { drawLayer, drawScrolling, SCREEN_HEIGHT, SCREEN_WIDTH, type Layer, type Show } from './show';
 
 const FAR = 330;

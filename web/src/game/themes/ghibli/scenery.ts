@@ -5,7 +5,7 @@ import { drawMom } from './characters/mom';
 import { MOM_POSES } from './characters/momPoses';
 import { paintFair } from './fair';
 import { DOORWAY, paintHouseFront, paintSmallHouse } from './house';
-import { Wind } from './motion';
+import { Wind } from './wind';
 import {
   NIGHT_CLOUD,
   paintBananaLeaf,

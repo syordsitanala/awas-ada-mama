@@ -38,10 +38,12 @@ Aturan 1-3 dijaga ESLint.
 
 ## Tema
 
-- Chibi (`themes/chibi`) selalu jadi tema awal. Pasar Malam (`themes/ghibli`) dimuat waktu dipilih di menu.
+- Chibi (`themes/chibi`) selalu jadi tema awal. Pasar Malam (`themes/ghibli`) dan Mungil (`themes/mungil`) dimuat waktu dipilih di menu.
 - `ghibli` cuma id internal. Jangan sampai muncul di UI, landing page, URL, nama file hasil build, atau halaman toko. Build menggantinya jadi `pasarmalam`.
 - Semua tokoh, bangunan, dan adegan orisinal. Jangan pakai atau meniru karakter milik studio lain, dan jangan menjiplak cuplikan film.
 - Pasar Malam: bianglala di jendela adalah jam. Posisinya menunjukkan sisa waktu sampai 21:00.
+- Mungil diminta sebagai "tema Chiikawa". Yang diambil cuma gayanya: kecil, garis pensil gemetar, warna pastel, gampang nangis. Tokohnya keluarga trenggiling orisinal. Nama dan karakter Chiikawa jangan pernah dipakai di mana pun yang dilihat pemain, termasuk halaman toko.
+- Mungil: bulan di jendela dan siput di HUD adalah jam. Bulannya makin ngantuk menjelang 21:00.
 
 ## Rilis
 

@@ -1,6 +1,7 @@
 import './theme.css';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { jitter, withAlpha } from '../../render/math';
+import { onTwos, PoseRig } from '../../render/pose';
 import { paintSprite, type Sprite } from '../../render/sprite';
 import type { CreateTheme, GameView, Screen } from '../../render/theme';
 import { clock, currentChannel, doorPose, isHotNow } from '../../render/view';
@@ -13,7 +14,7 @@ import { drawKnobs, SCREEN } from './furniture';
 import { drawHud } from './hud';
 import { drawKeyVisual } from './keyvisual';
 import { drawLeaves } from './leaves';
-import { onTwos, PoseRig, Wind } from './motion';
+import { Wind } from './wind';
 import { FONTS, RED } from './palette';
 import { CelPen } from './pen';
 import { drawBucket, drawCat, drawCurtain, drawLamp } from './props';

@@ -24,4 +24,6 @@ export const THEME_BLURBS: Record<string, string> = {
   chibi: 'Kepala besar, warna cerah, semuanya lebay. Sandal Mama selalu siap.',
   ghibli:
     'Malam musim hujan di kampung. Bianglala lepas dari pasar malam, melayang lewat jendela, dan mendarat jam sembilan.',
+  mungil:
+    'Keluarga trenggiling di liang bawah pohon. Gampang gemetar, gampang nangis, dan langsung gulung badan kalau ketahuan.',
 };

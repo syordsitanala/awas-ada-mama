@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { Brush, mix } from './brush';
 import { AMBER, CREAM, LINE, PAPER, TEAL } from './palette';
 import type { CelPen } from './pen';
@@ -48,7 +49,7 @@ export function paintDoorLeaf(ctx: CanvasRenderingContext2D, w: number, h: numbe
       p.rect(-31, -21, 64, 46, 'rgba(24,14,22,.4)');
       p.rect(-33, -24, 64, 46, PAPER);
       for (let i = 0; i < 5; i++) p.rect(-33, -15 + i * 8, 64, 0.8, 'rgba(120,150,170,.45)');
-      p.text('Ssst!', -1, 5, 21, TEAL, { face: 'display' });
+      p.text(ROOM_TEXT.door, -1, 5, 21, TEAL, { face: 'display' });
       p.curve([-20, 13, 0, 8, 19, 12], AMBER, 2.4);
       p.oval(-1, -20, 2.6, 2.6, '#b38a4c', LINE, 1);
     },

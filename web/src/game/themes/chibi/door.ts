@@ -1,3 +1,4 @@
+import { ROOM_TEXT } from '../../content/room';
 import { FOOTSTEP } from '../../content/dialogue';
 import type { GameView } from '../../render/theme';
 import { currentChannel, doorPose } from '../../render/view';
@@ -56,7 +57,7 @@ function drawLeaf(p: ChibiPen, width: number): void {
     p.line([middle, Y + 34, middle - 26, Y + 56], INK, 2.4);
     p.line([middle, Y + 34, middle + 26, Y + 56], INK, 2.4);
     p.box(middle - 38, Y + 54, 76, 34, 11, '#ff9ec4', INK, 2.8);
-    p.text('Ssst!', middle, Y + 78, 20, WHITE, { stroke: INK, strokeWidth: 5 });
+    p.text(ROOM_TEXT.door, middle, Y + 78, 20, WHITE, { stroke: INK, strokeWidth: 5 });
   }
 }
 
