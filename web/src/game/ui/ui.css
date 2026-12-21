@@ -16,6 +16,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
 }
 b {
   font-weight: var(--bold-weight);
@@ -78,6 +80,10 @@ b {
   background: var(--dim);
   border-radius: var(--stage-radius);
 }
+.overlay-title {
+  place-items: var(--title-place);
+  padding: var(--title-padding);
+}
 .card {
   width: 46%;
   padding: 0.9em 1.2em 1.1em;
@@ -86,6 +92,9 @@ b {
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   outline: none;
+}
+.overlay-title .card {
+  width: var(--title-card);
 }
 .card h2 {
   font: var(--display-weight) 1.7em/1.2 var(--display-font);
@@ -222,22 +231,183 @@ button:focus-visible {
 .icon-button {
   position: absolute;
   z-index: 1;
+  top: 2.2%;
+  display: grid;
+  place-items: center;
   width: 5%;
   min-width: 28px;
   aspect-ratio: 1;
   padding: 0;
-  font-size: clamp(12px, 1.9vw, 22px);
-  font-size: clamp(12px, 1.9cqw, 24px);
+  color: var(--ink);
   background: var(--card);
   border: var(--icon-border);
   border-radius: 28%;
   box-shadow: var(--icon-shadow);
   cursor: pointer;
 }
+.icon-button[hidden] {
+  display: none;
+}
+/* Small to look at, big enough for a thumb. */
+.icon-button::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+.icon-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.icon-button svg {
+  width: 62%;
+}
 .mute {
-  top: 2.2%;
   right: 1.3%;
 }
-.mute[aria-pressed='true'] {
+.mute[aria-pressed='true'] svg {
   opacity: 0.55;
+}
+.home {
+  right: max(7.3%, 48px);
+}
+
+/* Touch screens: a remote control next to the picture. */
+.pad,
+.touch-only,
+.portrait-only {
+  display: none;
+}
+.pad.is-off {
+  visibility: hidden;
+}
+.pad-key {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  max-height: 64px;
+  color: var(--pad-ink);
+  background: var(--pad-key);
+  border: var(--pad-border);
+  border-radius: 14px;
+  font: var(--bold-weight) 22px/1 var(--body-font);
+  touch-action: manipulation;
+}
+.pad-key[aria-pressed='true'] {
+  background: var(--pad-on);
+}
+.pad-key:active {
+  scale: 0.93;
+}
+.pad-pause {
+  color: var(--pad-key);
+  background: none;
+  border-color: transparent;
+}
+.pad-pause svg {
+  width: 26px;
+}
+
+@media (pointer: coarse) {
+  .keyboard-only {
+    display: none;
+  }
+  .keys.touch-only {
+    display: flex;
+  }
+  .pad {
+    flex: none;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 72px;
+    height: min(100%, 420px);
+    padding: 7px;
+    background: var(--pad);
+    border: var(--pad-border);
+    border-radius: 24px;
+  }
+  .button {
+    min-height: 40px;
+  }
+  .theme-option span {
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+  }
+  .theme-option input {
+    inset: -5px -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 10px);
+  }
+}
+/* A phone on its side: the title card has to stay clear of the logo. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .overlay-title .card {
+    padding-block: 0.5em 0.6em;
+  }
+  .overlay-title .keys {
+    margin: 0.4em 0 0.5em;
+  }
+  .overlay-title .theme-picker {
+    margin-bottom: 0.5em;
+  }
+  .overlay-title .theme-option span {
+    min-height: 28px;
+  }
+  .overlay-title .button {
+    min-height: 36px;
+  }
+  .overlay-title .note {
+    margin-top: 0.5em;
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #game {
+    flex-direction: column;
+  }
+  .stage-area {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 6vh;
+  }
+  .pad {
+    flex-direction: row;
+    width: min(100%, 460px);
+    height: auto;
+  }
+  .pad-key {
+    height: 58px;
+  }
+}
+/* On a phone held upright the picture is too small to hold a card, so the card goes below it. */
+@media (orientation: portrait) and (max-width: 600px) {
+  .portrait-only {
+    display: inline;
+  }
+  .overlay {
+    inset: 100% 0 auto;
+    margin-top: 14px;
+    padding: 0;
+    place-items: start center;
+    font-size: 15px;
+  }
+  .overlay-pause {
+    background: none;
+  }
+  .icon-button {
+    min-width: 22px;
+  }
+  .icon-button::after {
+    inset: -11px -6px;
+  }
+  .home {
+    right: 38px;
+  }
+  .card,
+  .overlay-title .card {
+    width: min(100%, 26em);
+  }
 }

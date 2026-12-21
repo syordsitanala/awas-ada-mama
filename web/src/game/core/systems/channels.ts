@@ -8,6 +8,9 @@ import { resetCombo } from './combo';
 export type PlayerAction =
   { readonly type: 'next' } | { readonly type: 'previous' } | { readonly type: 'select'; readonly channel: number };
 
+/** One 'study', one 'fun' and the fillers. */
+export const CHANNELS_PER_NIGHT = 2 + RULES.fillersPerNight;
+
 /** The two channels that matter plus three random fillers, in random order. */
 export function pickLineup(pool: readonly ChannelSlot[], rng: Rng): ChannelSlot[] {
   const main = pool.filter((slot) => slot.role !== 'filler');

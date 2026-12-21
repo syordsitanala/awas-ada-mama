@@ -17,7 +17,12 @@ export const HUD = {
 
 export const UI = {
   canvas: `Game ${brand.name}`,
-  sound: 'Suara',
+  mute: 'Matikan suara',
+  pad: {
+    label: 'Remote TV',
+    pause: 'Jeda',
+    channel: (number: number) => `Saluran ${number}`,
+  },
   menu: {
     pitch: [
       'Disuruh ngerjain PR, tapi ',
@@ -31,6 +36,11 @@ export const UI = {
       { keys: '\u2190 \u2192', does: 'pindah' },
       { keys: '1\u20135', does: 'langsung' },
     ],
+    touchControls: [
+      { keys: 'Tap layar', does: 'berikutnya' },
+      { keys: 'Tombol 1\u20135', does: 'langsung' },
+    ],
+    rotate: 'Miringin HP biar layarnya gede',
     start: 'Mulai Malam 1',
     note: 'PR harus 100% sebelum jam 21:00. Makin lama tahan di Kapten Kucing, Seru naik makin cepat (sampai x3). Pas Adegan Seru, naiknya dobel.',
     home: 'Ke halaman depan',

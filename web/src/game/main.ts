@@ -3,7 +3,7 @@ import { UI } from './content/ui';
 import type { GameEvent } from './core/events';
 import { createGame, createNextNight, type GameState } from './core/state';
 import { step } from './core/step';
-import type { PlayerAction } from './core/systems/channels';
+import { CHANNELS_PER_NIGHT, type PlayerAction } from './core/systems/channels';
 import { createAudio } from './engine/audio';
 import { fitCanvas } from './engine/canvas';
 import { bindInput } from './engine/input';
@@ -14,10 +14,11 @@ import type { Theme, ThemeChannel } from './render/theme';
 import { themedLineup } from './render/view';
 import { DEFAULT_THEME, THEMES } from './themes/registry';
 import { el } from './ui/dom';
+import { createHomeLink, createMuteButton } from './ui/iconButtons';
 import { createMenu } from './ui/menu';
-import { createMuteButton } from './ui/muteButton';
 import { createPause } from './ui/pause';
 import { createClearCard, createOverCard } from './ui/results';
+import { createTouchPad } from './ui/touchPad';
 
 /** One night in progress, or its result. There is none while the menu is open. */
 interface Session {
@@ -45,21 +46,37 @@ const clearCard = createClearCard(startNextNight);
 const overCard = createOverCard(startGame, openMenu);
 const cards = [menu, pause, clearCard, overCard];
 const mute = createMuteButton((muted) => audio.setMuted(muted));
+const home = createHomeLink();
+const pad = createTouchPad({
+  channels: CHANNELS_PER_NIGHT,
+  onSelect: (channel) => act({ type: 'select', channel }),
+  onPause: pauseIfPlaying,
+});
 
-const stage = el('div', 'stage', canvas, mute, ...cards.map((card) => card.element));
-document.querySelector('#game')?.append(el('div', 'stage-area', stage));
+const stage = el('div', 'stage', canvas, mute, home, ...cards.map((card) => card.element));
+document.querySelector('#game')?.append(el('div', 'stage-area', stage), pad.element);
 
 bindInput(canvas, {
   isPlaying,
-  onAction(action) {
-    audio.unlock();
-    actions.push(action);
-  },
+  onAction: act,
   onPauseKey() {
-    if (isPlaying()) setPaused(true);
-    else if (paused) setPaused(false);
+    if (paused) setPaused(false);
+    else pauseIfPlaying();
   },
 });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseIfPlaying();
+});
+
+function act(action: PlayerAction): void {
+  if (!isPlaying()) return;
+  audio.unlock();
+  actions.push(action);
+}
+
+function pauseIfPlaying(): void {
+  if (isPlaying()) setPaused(true);
+}
 
 function isPlaying(): boolean {
   return session?.state.mode === 'play' && !paused;
@@ -67,6 +84,7 @@ function isPlaying(): boolean {
 
 function hideCards(): void {
   for (const card of cards) card.hide();
+  home.hidden = true;
 }
 
 function openMenu(): void {
@@ -74,6 +92,7 @@ function openMenu(): void {
   paused = false;
   hideCards();
   menu.show();
+  home.hidden = false;
 }
 
 function startGame(): void {
@@ -120,6 +139,8 @@ function frame(dt: number, time: number): void {
     fadeEffects(session.effects, dt);
     for (const event of events) handle(event, session);
   }
+
+  pad.update(session && isPlaying() ? session.state.channel : null);
 
   const { ctx, scale } = surface;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);

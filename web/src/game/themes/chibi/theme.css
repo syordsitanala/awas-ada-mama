@@ -35,8 +35,14 @@
   --ghost: #fff;
   --icon-border: 2px solid #3b2440;
   --icon-shadow: 0 2px 0 #3b2440;
-}
-[data-theme='chibi'] .overlay-title {
-  align-items: end;
-  padding-bottom: 1.2em;
+
+  --title-place: end center;
+  --title-padding: 0 0 1.2em;
+  --title-card: 46%;
+
+  --pad: #4b4f7a;
+  --pad-border: 3px solid #3b2440;
+  --pad-key: #cfd6f5;
+  --pad-ink: #3b2440;
+  --pad-on: #ffd84d;
 }

@@ -34,13 +34,15 @@
   --ghost: #f6e8c8;
   --icon-border: 2px solid #6b4630;
   --icon-shadow: 0 2px 6px rgba(10, 12, 30, 0.5);
-}
-/* The logo and the menu share the left side. The wheel needs the rest of the sky. */
-[data-theme='ghibli'] .overlay-title {
-  place-items: end start;
-  padding: 0 0 1.1em 2.4em;
-}
-[data-theme='ghibli'] .overlay-title .card {
-  width: 43.5%;
-  padding: 0.7em 1em 0.8em;
+
+  /* The logo and the menu share the left side. The wheel needs the rest of the sky. */
+  --title-place: end start;
+  --title-padding: 0 0 1.1em 2.4em;
+  --title-card: 43.5%;
+
+  --pad: #5d3d2c;
+  --pad-border: 3px solid #2a1a1b;
+  --pad-key: #e6cf9c;
+  --pad-ink: #3c2419;
+  --pad-on: #f2a33c;
 }
