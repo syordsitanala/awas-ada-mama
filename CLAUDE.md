@@ -50,16 +50,15 @@ Aturan 1-3 dijaga ESLint.
 
 ## Rilis
 
-- Live di https://awas-ada-mama-983297967807.asia-southeast2.run.app (project Google Cloud `awas-ada-mama`).
+- Alamatnya https://awasadamama.syordsitanala.com. Jalan di Cloud Run, project `awas-ada-mama`, region Singapura karena Jakarta nggak bisa pasang domain sendiri. DNS-nya di Netlify.
 - Jangan deploy, push, atau bikin resource cloud kalau nggak diminta.
-- `deploy-cloudrun.ps1 -ProjectId ... [-Domain ...]` jalan dari cek sampai live. `-BuildOnly` berhenti sebelum nyentuh Google Cloud.
+- `deploy-cloudrun.ps1 -ProjectId awas-ada-mama -Domain awasadamama.syordsitanala.com` jalan dari cek sampai live. `-BuildOnly` berhenti sebelum nyentuh Google Cloud.
 - APK rilis butuh `web/android/keystore.properties`. Tanpa itu hasilnya APK debug, dengan peringatan.
 
 ## Rencana
 
-1. Sambungkan domain.
-2. Bikin keystore, lalu rilis APK bertanda tangan.
-3. Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
+1. Bikin keystore, lalu rilis APK bertanda tangan.
+2. Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
 
 ## Ide ekspansi yang belum dikerjakan
 
