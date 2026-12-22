@@ -13,6 +13,7 @@ const STYLES: Record<Buzz, ImpactStyle> = {
 export function createAndroidPlatform(): Platform {
   return {
     hasLandingPage: false,
+    fullscreen: null,
     haptics: createHaptics((buzz) => void Haptics.impact({ style: STYLES[buzz] })),
     ads: noAds,
     onBackButton(goBack) {

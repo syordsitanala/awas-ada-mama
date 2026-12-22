@@ -18,7 +18,7 @@ Game arcade 2D satu tombol. Dari satu repo jadi tiga: landing page (`/` bahasa I
 
 ## Kontrol
 
-Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Layar sentuh dapat tombol saluran 1-5 dan jeda, di kanan gambar (di bawah kalau portrait). Tombol kembali di APK: main → jeda → menu → keluar. Game jeda sendiri kalau tab atau app ditinggal.
+Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Layar sentuh dapat tombol saluran 1-5 dan jeda, di kanan gambar (di bawah kalau portrait). Di browser HP, layarnya otomatis penuh dan miring waktu malam dimulai, dan keluar dari layar penuh = jeda. Tombol kembali di APK: main → jeda → menu → keluar. Game jeda sendiri kalau tab atau app ditinggal.
 
 ## Perintah
 

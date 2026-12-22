@@ -32,12 +32,14 @@ b {
 
 #game {
   --gap: 12px;
+  --left: max(var(--gap), env(safe-area-inset-left));
+  --right: max(var(--gap), env(safe-area-inset-right));
   position: fixed;
   inset: 0;
   display: flex;
   gap: var(--gap);
-  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
-    max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+  padding: max(var(--gap), env(safe-area-inset-top)) var(--right) max(var(--gap), env(safe-area-inset-bottom))
+    var(--left);
 }
 .stage-area {
   flex: 1;
@@ -244,13 +246,19 @@ button:focus-visible {
   outline: 0.18em solid var(--focus);
   outline-offset: 0.14em;
 }
-.icon-button {
+.corner {
   position: absolute;
   z-index: 1;
   top: 2.2%;
+  right: 1.3%;
+  display: flex;
+  gap: 12px;
+}
+.icon-button {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 5%;
+  width: 5cqw;
   min-width: 28px;
   aspect-ratio: 1;
   padding: 0;
@@ -277,14 +285,12 @@ button:focus-visible {
 .icon-button svg {
   width: 62%;
 }
-.mute {
-  right: 1.3%;
-}
 .mute[aria-pressed='true'] svg {
   opacity: 0.55;
 }
-.home {
-  right: max(7.3%, 48px);
+/* The score needs this corner during a night. */
+.is-playing .fullscreen {
+  display: none;
 }
 
 /* Touch screens: a remote control next to the picture. */
@@ -344,6 +350,10 @@ button:focus-visible {
     border: var(--pad-border);
     border-radius: 24px;
   }
+  /* Here the buttons are bigger and would cover the score. The pause card has them too. */
+  .is-playing .corner {
+    display: none;
+  }
   .button {
     min-height: 40px;
   }
@@ -377,6 +387,40 @@ button:focus-visible {
   }
   .overlay-title .note {
     margin-top: 0.5em;
+  }
+}
+/* The same phone with the browser's bars in view: too low for a card on the picture, or for six buttons in a row. The card
+   goes next to the picture, and the remote gets two columns. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 330px) {
+  #game {
+    --gap: 6px;
+  }
+  .stage-area {
+    place-items: center start;
+  }
+  /* A card needs 250px. On a narrow screen the picture makes room for it. */
+  .stage:not(.is-playing) {
+    width: min(100cqw, calc(100cqh * 16 / 9), calc(100vw - var(--left) - var(--right) - var(--gap) - 250px));
+  }
+  .overlay {
+    inset: 0 auto 0 calc(100% + var(--gap));
+    width: calc(100vw - 100% - var(--left) - var(--right) - var(--gap));
+    padding: 0;
+    align-content: center;
+    place-items: center;
+    font-size: 12px;
+  }
+  .overlay-pause {
+    background: none;
+  }
+  .card,
+  .overlay-title .card {
+    width: min(100%, 27em);
+  }
+  .pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 124px;
   }
 }
 @media (pointer: coarse) and (orientation: portrait) {
@@ -418,9 +462,6 @@ button:focus-visible {
   }
   .icon-button::after {
     inset: -11px -6px;
-  }
-  .home {
-    right: 38px;
   }
   .card,
   .overlay-title .card {

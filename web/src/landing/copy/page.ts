@@ -1,4 +1,7 @@
-/** Every word in index.html. vite.config.ts fills them in: Indonesian for `/`, English for `/en`. */
+/**
+ * Every word in index.html. vite.config.ts fills them in: Indonesian for `/`, English for `/en`. The link preview of
+ * play.html uses the Indonesian ones.
+ */
 
 export type Language = 'id' | 'en';
 export type Words = Readonly<Record<Language, string>>;

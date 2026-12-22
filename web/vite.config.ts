@@ -40,7 +40,7 @@ function pageWords(): Plugin {
       order: 'pre',
       handler(html, { path }) {
         const language: Language = path === '/en.html' ? 'en' : 'id';
-        const words: Record<string, Words> = path === '/play.html' ? {} : PAGE_WORDS;
+        const words: Record<string, Words> = PAGE_WORDS;
         const fill = (text: string): string =>
           text.replace(/\{\{(\w+)\}\}/g, (_match, key: string) => {
             const value = BRAND[key] ?? words[key]?.[language];
@@ -71,7 +71,8 @@ function gameAsIndex(outDir: string): Plugin {
   return {
     name: 'game-as-index',
     apply: 'build',
-    transformIndexHtml: (html) => html.replace(/\s*<link rel="(?:canonical|icon)"[^>]*>/g, ''),
+    transformIndexHtml: (html) =>
+      html.replace(/\s*<(?:link rel="(?:canonical|icon)"|meta (?:property="og:|name="twitter:))[^>]*>/g, ''),
     closeBundle: () => renameSync(resolve(root, outDir, 'play.html'), resolve(root, outDir, 'index.html')),
   };
 }

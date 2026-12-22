@@ -15,7 +15,7 @@ import type { Theme, ThemeChannel } from './render/theme';
 import { themedLineup } from './render/view';
 import { DEFAULT_THEME, THEMES } from './themes/registry';
 import { el } from './ui/dom';
-import { createHomeLink, createMuteButton } from './ui/iconButtons';
+import { createFullscreenButton, createHomeLink, createMuteButton } from './ui/iconButtons';
 import { createMenu } from './ui/menu';
 import { createPause } from './ui/pause';
 import { createClearCard, createOverCard } from './ui/results';
@@ -41,13 +41,25 @@ const actions: PlayerAction[] = [];
 
 const { surface } = fitCanvas(canvas, () => theme?.prepare());
 
-const menu = createMenu({ themes: THEMES, theme: DEFAULT_THEME, onPickTheme: useTheme, onStart: startGame });
-const pause = createPause({ onResume: () => setPaused(false), onQuit: openMenu });
+const menu = createMenu({
+  themes: THEMES,
+  theme: DEFAULT_THEME,
+  onPickTheme: useTheme,
+  onStart: () => void startGame(),
+});
+const pause = createPause({ onResume: () => void resume(), onQuit: openMenu });
 const clearCard = createClearCard(() => void startNextNight());
-const overCard = createOverCard(startGame, openMenu);
+const overCard = createOverCard(() => void startGame(), openMenu);
 const cards = [menu, pause, clearCard, overCard];
-const mute = createMuteButton((muted) => audio.setMuted(muted));
+const { fullscreen } = platform;
 const home = platform.hasLandingPage ? createHomeLink() : null;
+const corner = el(
+  'div',
+  'corner',
+  createMuteButton((muted) => audio.setMuted(muted)),
+);
+if (fullscreen) corner.prepend(createFullscreenButton(fullscreen));
+if (home) corner.prepend(home);
 const pad = createTouchPad({
   channels: CHANNELS_PER_NIGHT,
   onSelect: (channel) => act({ type: 'select', channel }),
@@ -55,7 +67,7 @@ const pad = createTouchPad({
 });
 pad.update(null);
 
-const stage = el('div', 'stage', canvas, mute, ...(home ? [home] : []), ...cards.map((card) => card.element));
+const stage = el('div', 'stage', canvas, corner, ...cards.map((card) => card.element));
 document.querySelector('#game')?.append(el('div', 'stage-area', stage), pad.element);
 
 bindInput(canvas, {
@@ -68,6 +80,9 @@ bindInput(canvas, {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) pauseIfPlaying();
+});
+fullscreen?.onChange((full) => {
+  if (!full) pauseIfPlaying();
 });
 platform.onBackButton(goBack);
 
@@ -106,13 +121,16 @@ function openMenu(): void {
   if (home) home.hidden = false;
 }
 
-function startGame(): void {
+async function startGame(): Promise<void> {
+  hideCards();
+  await fullscreen?.fill();
   if (theme) openNight(createGame(theme.channels, Math.random));
 }
 
 async function startNextNight(): Promise<void> {
   const finished = session;
   if (!finished) return;
+  await fullscreen?.fill();
   await platform.ads.betweenNights();
   // The player may have left for the menu in the meantime.
   if (session === finished) openNight(createNextNight(finished.state, Math.random));
@@ -126,6 +144,11 @@ function openNight(state: GameState): void {
   actions.length = 0;
   paused = false;
   session = { state, lineup, effects: createEffects() };
+}
+
+async function resume(): Promise<void> {
+  await fullscreen?.fill();
+  setPaused(false);
 }
 
 function setPaused(value: boolean): void {
@@ -156,6 +179,7 @@ function frame(dt: number, time: number): void {
     for (const event of events) handle(event, session);
   }
 
+  stage.classList.toggle('is-playing', isPlaying());
   pad.update(session && isPlaying() ? session.state.channel : null);
 
   const { ctx, scale } = surface;

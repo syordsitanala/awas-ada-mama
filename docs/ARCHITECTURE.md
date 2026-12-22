@@ -15,7 +15,7 @@ web/
     render/                the theme contract, and helpers that every theme uses
     themes/                chibi/, ghibli/ (shown as "Pasar Malam"), mungil/, oren/, and registry.ts
     ui/                    HTML on top of the canvas: menu, pause, results, theme picker, touch pad
-    platform/              what differs between website and app: haptics, back button, ads
+    platform/              what differs between website and app: full screen, haptics, back button, ads
   src/landing/             the landing page; borrows drawing code from the themes
     copy/                  its words in Indonesian and English: page.ts for index.html, live.ts for the scripts
   tests/                   rules, recorded games, theme contract
@@ -80,6 +80,10 @@ pixel density changes.
 
 `platform/index.ts` picks one while building, so neither carries the other's code. The app hides links to the landing
 page, uses native haptics, and gives the back button to the game: playing → pause → menu → close.
+
+The app always fills the screen. On a phone the website asks for that when a night starts or goes on, and turns the
+picture on its side (`platform/fullscreen.ts`). Some browsers refuse, such as those on an iPhone, so the game also has to
+fit between the browser's bars: see the end of `ui/ui.css`.
 
 `platform/ads.ts` is the slot for real ads. The game waits for `ads.betweenNights()` before each next night. For now it
 resolves at once.

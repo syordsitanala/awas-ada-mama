@@ -18,6 +18,7 @@ export const HUD = {
 export const UI = {
   canvas: `Game ${brand.name}`,
   mute: 'Matikan suara',
+  fullscreen: 'Layar penuh',
   pad: {
     label: 'Remote TV',
     pause: 'Jeda',
