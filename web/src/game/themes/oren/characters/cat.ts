@@ -1,9 +1,11 @@
 import { drawPart, type Part } from '../parts';
+import { paintBareArm } from './arms';
 import { paintClothes } from './clothes';
 import type { CostumeParts } from './costumes';
 import { drawEyes, paintIris, type Gaze } from './eyes';
 import { paintFace } from './face';
 import { paintLimbs } from './limbs';
+import { paintLoaf } from './loaf';
 import { paintSitting } from './sitting';
 import { paintThings } from './things';
 import { paintWigs } from './wigs';
@@ -17,12 +19,15 @@ export type Troupe = Cast & CostumeParts;
 /** `density` is real pixels per unit. A head is about 130 units wide. */
 export function paintCast(density: number) {
   const limbs = paintLimbs(density);
+  const bareArm = paintBareArm(density);
   return {
     ...paintFace(density),
     iris: paintIris(density),
     ...limbs,
+    bareArm,
     sitting: paintSitting(density, limbs.foot),
-    ...paintClothes(density),
+    loaf: paintLoaf(density),
+    ...paintClothes(density, bareArm),
     ...paintWigs(density),
     ...paintThings(density),
   };
@@ -95,5 +100,6 @@ export function drawHead(
     place(cast.whiskers, side * 13 + turn * 7, 21, side * (hissing ? -0.16 : 0.02), side * (1 + turn * side * 0.1));
   }
   over?.();
-  if (wig) place(wig, pose.wigX - turn * 2, pose.wigY, pose.wigTilt);
+  // Curtains on both sides of the face have to turn along with the eyes.
+  if (wig) place(wig, pose.wigX + turn * (wig === cast.curlers ? 4 : -2), pose.wigY, pose.wigTilt);
 }

@@ -4,9 +4,10 @@ import { onTwos } from '../../../render/pose';
 import { AMBER } from '../palette';
 import { drawPart } from '../parts';
 import type { FilmPen } from '../pen';
+import { drawArm, type Half } from './arms';
 import { drawHead, HEAD_REST, type Cast } from './cat';
 import { drawConeBack, drawConeFront } from './cone';
-import { drawArm, drawTail } from './limbs';
+import { drawTail } from './limbs';
 import { NECK_Y } from './sitting';
 
 /** The kid away from the table: on the way home, fast asleep, and very sorry. */
@@ -20,7 +21,6 @@ export function drawStrut(p: FilmPen, cast: Cast, t: number): void {
   const phase = (onTwos(t) / STEPS) * TAU;
   const swing = Math.sin(phase);
   const bounce = Math.abs(Math.cos(phase));
-  const sleeves = { sleeve: cast.shirtSleeve, forearm: cast.forearm };
   p.oval(0, 6, 96, 15, 'rgba(8,20,24,.55)');
   p.at(
     swing * 6,
@@ -46,17 +46,21 @@ export function drawStrut(p: FilmPen, cast: Cast, t: number): void {
       }
       p.at(0, -176, () => drawPart(ctx, cast.shirt), 0, 1, 1);
       for (const side of [-1, 1]) {
-        p.curve([side * 31, -176, side * 49, -148, side * 53, -104], '#4c2c78', 13);
-        p.curve([side * 30, -176, side * 48, -148, side * 52, -104], '#8d62c4', 9);
+        p.curve([side * 30, -176, side * 40, -132, side * 66, -112], '#4c2c78', 13);
+        p.curve([side * 29, -176, side * 39, -132, side * 66, -112], '#8d62c4', 9);
       }
+      const arms = (half: Half) => {
+        for (const side of [-1, 1]) {
+          const near = Math.max(0, -side * swing);
+          drawArm(ctx, cast.shirtArm, half, side, [side * 46, -150], [side * (70 - near * 22), -92 - near * 22]);
+        }
+      };
+      arms('upper');
       const head = { ...HEAD_REST, open: 0.66, brow: 0.5, wigY: -bounce * 4, wigTilt: -swing * 0.03 };
       if (mod(onTwos(t), 5.2) < 0.13) head.open = 0.05;
       // A cat's head stays where it is. The body has to follow.
       p.at(-swing * 4, -215 + bounce * 4, () => drawHead(ctx, cast, head, { wig: cast.bowlCut }), -swing * 0.03);
-      for (const side of [-1, 1]) {
-        const near = Math.max(0, -side * swing);
-        drawArm(ctx, sleeves, side, [side * 52, -156], [side * (70 - near * 22), -92 - near * 22]);
-      }
+      arms('lower');
     },
     swing * 0.035,
   );
@@ -67,7 +71,7 @@ export function drawLoaf(p: FilmPen, cast: Cast, t: number): void {
   const { ctx } = p;
   const breath = Math.sin(t * 1.5);
   p.oval(0, 0, 104, 9, 'rgba(4,14,18,.55)');
-  p.at(18, -62 - breath * 1.6, () => drawPart(ctx, cast.shirt), 0, 1.3, 0.57 + breath * 0.014);
+  p.at(0, 0, () => drawPart(ctx, cast.loaf), 0, 1, 1 + breath * 0.014);
   for (const side of [-1, 1]) p.at(side * 30 - 38, -5, () => drawPart(ctx, cast.foot), 0, 0.92);
   const head = { ...HEAD_REST, open: 0.05, earL: 0.35, earR: 0.12, wigX: -4, wigY: 5, wigTilt: -0.06 };
   p.at(
@@ -87,7 +91,7 @@ export function drawLoaf(p: FilmPen, cast: Cast, t: number): void {
 /** The tail hangs over the edge, in front of the best part of the film. */
 export function drawLoafTail(p: FilmPen, cast: Cast, t: number): void {
   const sway = Math.sin(onTwos(t) * 1.3);
-  drawTail(p.ctx, cast, { x: 38, y: -12, length: 140, from: 0.95, curl: 1.3 + sway * 0.34, fat: 1.05 });
+  drawTail(p.ctx, cast, { x: 96, y: -14, length: 136, from: 2.75, curl: -1.25 + sway * 0.3, fat: 1.05 });
 }
 
 /** Sitting up straight in the cone of shame. The origin is the ground between the paws. */

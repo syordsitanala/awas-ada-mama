@@ -85,12 +85,13 @@ function paintCurlers(ctx: CanvasRenderingContext2D): void {
   const strand = (u: number, loose: number): Strand => {
     const x = u * 2 - 1;
     const far = Math.abs(x);
-    const inner = far > 0.55;
+    const side = far > 0.55;
+    const tip = side ? Math.sign(x) * (39 + (far - 0.55) * 55) : x * 68;
     return [
       ...([x * 30, -84 + far * 4] as const),
       ...([x * 64, -84 + far * 16] as const),
       ...([x * 76 + loose, -50 + far * 14] as const),
-      ...([x * (inner ? 64 : 58) + loose * 2, inner ? -2 - loose * 4 : -31 + loose * 2] as const),
+      ...([tip + loose * 2, side ? -2 - loose * 4 : -31 + loose * 2] as const),
     ];
   };
   paintHair(ctx, { strand, count: 620, dark: '#1f0f09', shine }, 52);

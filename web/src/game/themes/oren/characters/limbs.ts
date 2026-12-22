@@ -1,18 +1,14 @@
-import { clamp } from '../../../render/math';
 import { paintFur } from '../fur';
 import { drawPart, paintPart, type Part } from '../parts';
 import { DARK, LIGHT, spot, stripe } from '../soft';
 
 export type LimbParts = {
-  /** From the elbow down, paw included. */
+  /** From the elbow down, paw included, without a sleeve. */
   readonly forearm: Part;
   readonly foot: Part;
   readonly tail: Part;
   readonly tailStripe: Part;
 };
-
-export const UPPER_ARM = 34;
-export const FOREARM = 40;
 
 export function paintLimbs(density: number): LimbParts {
   return {
@@ -104,37 +100,6 @@ function paintTailPiece(ctx: CanvasRenderingContext2D, tone: number): void {
     },
     63,
   );
-}
-
-type Point = readonly [number, number];
-
-/** Two bones: sleeve and forearm. The elbow points away from the body. */
-export function drawArm(
-  ctx: CanvasRenderingContext2D,
-  { sleeve, forearm }: { readonly sleeve: Part; readonly forearm: Part },
-  side: number,
-  [sx, sy]: Point,
-  [hx, hy]: Point,
-  hold?: () => void,
-): void {
-  const [dx, dy] = [hx - sx, hy - sy];
-  const reach = clamp(Math.hypot(dx, dy), 14, UPPER_ARM + FOREARM - 1);
-  const toHand = Math.atan2(dy, dx);
-  const bend = Math.acos(clamp((UPPER_ARM ** 2 + reach ** 2 - FOREARM ** 2) / (2 * UPPER_ARM * reach), -1, 1));
-  const upper = toHand + side * bend;
-  const [ex, ey] = [sx + Math.cos(upper) * UPPER_ARM, sy + Math.sin(upper) * UPPER_ARM];
-  const lower = Math.atan2(sy + Math.sin(toHand) * reach - ey, sx + Math.cos(toHand) * reach - ex);
-  const place = (part: Part, x: number, y: number, angle: number) => {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle - Math.PI / 2);
-    ctx.scale(side, 1);
-    drawPart(ctx, part);
-    ctx.restore();
-  };
-  hold?.();
-  place(forearm, ex, ey, lower);
-  place(sleeve, sx, sy, upper);
 }
 
 export interface TailShape {

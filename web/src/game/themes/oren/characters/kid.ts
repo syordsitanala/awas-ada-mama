@@ -4,9 +4,10 @@ import { laserAt } from '../laser';
 import { AMBER, CREAM, RED } from '../palette';
 import { drawPart } from '../parts';
 import type { FilmPen } from '../pen';
+import { drawArm, type Half, type Point } from './arms';
 import { drawHead, type Cast, type HeadPose } from './cat';
 import type { KidMood, KidPose } from './kidPoses';
-import { drawArm, drawTail } from './limbs';
+import { drawTail } from './limbs';
 
 /** Where the kid sits. */
 export const KID = { x: 470, y: 404, size: 0.86 } as const;
@@ -18,8 +19,6 @@ export interface Kid {
   /** 1 right after pressing the remote, then fades. */
   readonly zap: number;
 }
-
-type Point = readonly [number, number];
 
 /** The laser, seen from the middle of the kid's body. */
 function dotFor(t: number): Point {
@@ -62,7 +61,7 @@ function headOf({ mood, pose }: Kid, beat: number): HeadPose {
   return head;
 }
 
-/** The origin is the bottom of the body. Arms are separate so the table can go in between. */
+/** The origin is the bottom of the body. The paws are separate so the table can go in between. */
 export function drawKidBody(p: FilmPen, cast: Cast, kid: Kid, t: number): void {
   const { ctx } = p;
   const { mood, pose } = kid;
@@ -75,6 +74,7 @@ export function drawKidBody(p: FilmPen, cast: Cast, kid: Kid, t: number): void {
       ...{ x: -46, y: -20, length: 112, from: pose.tail + wag * 0.4, curl: pose.curl + wag * 2.4, fat: pose.puff },
     });
     p.at(0, -104, () => drawPart(ctx, cast.shirt), 0, 1, 1 + breath * 0.008);
+    drawArms(p, cast, kid, 'upper', beat);
     const [x, y] = [pose.lean - nap * 5, HEAD_Y + pose.dip + breath * 1.1 + nap * 15];
     const options = {
       wig: cast.bowlCut,
@@ -135,11 +135,25 @@ function drawWords(p: FilmPen, mood: KidMood, x: number, y: number, t: number): 
 }
 
 /** Everything in front of the table. */
-export function drawKidArms(p: FilmPen, cast: Cast, { mood, pose, zap }: Kid, t: number): void {
-  const { ctx } = p;
+export function drawKidArms(p: FilmPen, cast: Cast, kid: Kid, t: number): void {
   const beat = onTwos(t);
-  p.at(64, 6, () => drawPart(ctx, cast.remote), 1.1, 0.92);
-  if (mood.boxed) return;
+  p.at(64, 6, () => drawPart(p.ctx, cast.remote), 1.1, 0.92);
+  p.at(shiver(kid.mood, beat), 0, () => drawArms(p, cast, kid, 'lower', beat));
+}
+
+function drawArms(p: FilmPen, cast: Cast, kid: Kid, half: Half, beat: number): void {
+  if (kid.mood.boxed) return;
+  const { left, right } = pawsOf(kid, beat);
+  p.at(kid.pose.lean * 0.4, 0, () => {
+    if (half === 'lower' && kid.mood.paws === 'write') {
+      p.at(right[0] - 6, right[1] + 2, () => drawPart(p.ctx, cast.pencil), -0.72, 1.1);
+    }
+    drawArm(p.ctx, cast.shirtArm, half, -1, [-46, -79], left);
+    drawArm(p.ctx, cast.shirtArm, half, 1, [46, -79], right);
+  });
+}
+
+function pawsOf({ mood, pose, zap }: Kid, beat: number): { readonly left: Point; readonly right: Point } {
   const left: [number, number] = [pose.leftX, pose.leftY];
   const right: [number, number] = [pose.rightX, pose.rightY];
   if (mood.paws === 'knead') {
@@ -160,11 +174,5 @@ export function drawKidArms(p: FilmPen, cast: Cast, { mood, pose, zap }: Kid, t:
     right[0] = lerp(right[0], 62, press);
     right[1] = lerp(right[1], -8, press);
   }
-  const arm = { sleeve: cast.shirtSleeve, forearm: cast.forearm };
-  p.at(shiver(mood, beat) + pose.lean * 0.4, 0, () => {
-    drawArm(ctx, arm, -1, [-51, -84], left);
-    drawArm(ctx, arm, 1, [51, -84], right, () => {
-      if (mood.paws === 'write') p.at(right[0] - 6, right[1] + 2, () => drawPart(ctx, cast.pencil), -0.72, 1.1);
-    });
-  });
+  return { left, right };
 }

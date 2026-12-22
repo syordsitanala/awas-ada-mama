@@ -1,6 +1,7 @@
 import { paintCloth, paintStitches, type Cloth } from '../cloth';
 import { paintPart, type Box, type Part } from '../parts';
 import type { Fold } from '../soft';
+import { paintArm } from './arms';
 
 export const NAVY = '#46536e';
 const DENIM = '#2c587f';
@@ -9,19 +10,19 @@ const BATIK = '#b02a63';
 export type ClothesParts = {
   /** Shirt from the collar (y 0) down to the hem. */
   readonly shirt: Part;
-  readonly shirtSleeve: Part;
+  readonly shirtArm: Part;
   readonly leg: Part;
   readonly gown: Part;
-  readonly gownSleeve: Part;
+  readonly gownArm: Part;
 };
 
-export function paintClothes(density: number): ClothesParts {
+export function paintClothes(density: number, bareArm: Part): ClothesParts {
   return {
     shirt: paintPart(TORSO, density, paintShirt),
-    shirtSleeve: paintPart([-22, -16, 44, 56], density, (ctx) => paintSleeve(ctx, NAVY)),
+    shirtArm: paintArm(density, bareArm, { color: NAVY, cuff: 42 }),
     leg: paintPart([-28, -8, 56, 80], density, paintLeg),
     gown: paintPart([-86, -10, 172, 168], density, paintGown),
-    gownSleeve: paintPart([-22, -16, 44, 56], density, (ctx) => paintSleeve(ctx, BATIK, paintFlowers)),
+    gownArm: paintArm(density, bareArm, { color: BATIK, pattern: paintFlowers, cuff: 15, flare: 19, trim: '#f3c55e' }),
   };
 }
 
@@ -71,42 +72,6 @@ export function paintNeckline(ctx: CanvasRenderingContext2D): void {
     ctx.quadraticCurveTo(0, 17, 32, 0);
     ctx.stroke();
   }
-}
-
-export function paintSleeve(
-  ctx: CanvasRenderingContext2D,
-  color: string,
-  pattern?: (ctx: CanvasRenderingContext2D) => void,
-) {
-  paintCloth(
-    ctx,
-    {
-      box: [-20, -14, 40, 52],
-      color,
-      pattern,
-      weave: 1,
-      folds: [
-        [[-17, 6, -2, 17, 15, 9], 3.6],
-        [[-17, 19, 0, 28, 16, 19], 3.6],
-      ],
-      shape(c) {
-        c.moveTo(-13, -8);
-        c.bezierCurveTo(-6, -14, 8, -14, 13, -8);
-        c.bezierCurveTo(18, 6, 18, 20, 17, 32);
-        c.quadraticCurveTo(0, 38, -17, 32);
-        c.bezierCurveTo(-19, 20, -19, 6, -13, -8);
-      },
-    },
-    72,
-  );
-  paintStitches(
-    ctx,
-    (c) => {
-      c.moveTo(-15.6, 28.4);
-      c.quadraticCurveTo(0, 34, 15.6, 28.4);
-    },
-    'rgba(0,0,0,.35)',
-  );
 }
 
 /** One leg of the jeans, rolled up at the bottom. The hip is on the origin. */

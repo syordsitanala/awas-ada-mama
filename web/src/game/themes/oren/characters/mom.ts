@@ -3,8 +3,9 @@ import { onTwos } from '../../../render/pose';
 import { RED } from '../palette';
 import { drawPart } from '../parts';
 import type { FilmPen } from '../pen';
+import { drawArm, type Half, type Point } from './arms';
 import { drawHead, HEAD_REST, type Cast, type HeadPose } from './cat';
-import { drawArm, drawTail } from './limbs';
+import { drawTail } from './limbs';
 
 export type MomMood = 'suspicious' | 'happy' | 'watching' | 'scared' | 'furious' | 'waiting';
 
@@ -18,8 +19,8 @@ interface MomPose {
   /** Which way the sandal points, if she took it off. */
   readonly sandal?: number;
   /** Paws, from her feet. */
-  readonly left: readonly [number, number];
-  readonly right: readonly [number, number];
+  readonly left: Point;
+  readonly right: Point;
 }
 
 const head = (changes: Partial<HeadPose>): HeadPose => ({ ...HEAD_REST, ...changes });
@@ -27,7 +28,7 @@ const head = (changes: Partial<HeadPose>): HeadPose => ({ ...HEAD_REST, ...chang
 const POSES: Record<MomMood, MomPose> = {
   suspicious: {
     head: head({ open: 0.52, pupil: 0.2, brow: 0.7, turn: 0.75, lookX: 0.9, earL: 0.25, earR: 0.05 }),
-    ...{ lean: 7, tilt: 0.09, left: [-34, -92], right: [40, -88] },
+    ...{ lean: 7, tilt: 0.09, left: [-58, -90], right: [58, -90] },
   },
   happy: {
     head: head({ open: 0.05, turn: 0.35, earL: -0.05, earR: -0.05 }),
@@ -35,7 +36,7 @@ const POSES: Record<MomMood, MomPose> = {
   },
   watching: {
     head: head({ open: 1.12, pupil: 0.9, brow: 0, turn: 0.95, lookX: 0.9, earL: -0.1, earR: -0.2 }),
-    ...{ lean: 11, tilt: 0.06, left: [-30, -84], right: [70, -196] },
+    ...{ lean: 11, tilt: 0.06, left: [-30, -84], right: [60, -174] },
   },
   scared: {
     head: head({ open: 1.35, pupil: 0.06, brow: -0.6, turn: 0.4, lookX: 0.6, earL: 0.95, earR: 0.95, wigY: -9 }),
@@ -74,14 +75,17 @@ export function drawMom(p: FilmPen, cast: Cast, mood: MomMood, t: number): void 
     });
     for (const side of [-1, 1]) p.at(side * 32, -7, () => drawPart(ctx, cast.foot));
     p.at(0, -158, () => drawPart(ctx, cast.gown), 0, 1, 1 + breath);
-    drawMomHead(p, cast, mood, t);
-    const arm = { sleeve: cast.gownSleeve, forearm: cast.forearm };
-    drawArm(ctx, arm, -1, [-53, -138], left);
     const swing = furious ? Math.sin(beat * 17) * 0.24 : 0;
-    drawArm(ctx, arm, 1, [53, -138], [right[0], right[1] + swing * 26], () => {
-      if (sandal === undefined) return;
+    const arms = (half: Half) => {
+      drawArm(ctx, cast.gownArm, half, -1, [-49, -132], left);
+      drawArm(ctx, cast.gownArm, half, 1, [49, -132], [right[0], right[1] + swing * 26]);
+    };
+    arms('upper');
+    drawMomHead(p, cast, mood, t);
+    if (sandal !== undefined) {
       p.at(right[0], right[1] - 4 + swing * 26, () => drawPart(ctx, cast.sandal), sandal + swing);
-    });
+    }
+    arms('lower');
   });
 }
 

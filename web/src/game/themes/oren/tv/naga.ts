@@ -18,11 +18,11 @@ export const drawNaga: TvScene = (p, cast, t) => {
   for (const [x, y] of [[40, spine(40)], [106, spine(106)], head]) {
     p.line([x, 0, x, y - 8], 'rgba(30,24,16,.55)', 1);
   }
+  for (const x of [34, 134, 22, 122]) {
+    p.at(x, spine(x) + 6, () => drawPart(p.ctx, cast.forearm), Math.sin(beat * 6 + x) * 0.5, 0.56);
+  }
   for (let x = -12, i = 0; x < 160; x += 11, i++) {
     p.at(x, spine(x), () => drawPart(p.ctx, i % 3 === 1 ? cast.tailStripe : cast.tail), 0, 1.15, 1.35);
-  }
-  for (const x of [22, 122]) {
-    p.at(x, spine(x) + 9, () => drawPart(p.ctx, cast.forearm), Math.sin(beat * 6 + x) * 0.5, 0.5);
   }
   drawHero(p, cast, 82, spine(82) - 52, t);
   p.at(head[0], head[1], () => drawPaperDragon(p, cast), Math.sin(beat * 3.4) * 0.08);
@@ -42,18 +42,9 @@ function drawMountain(p: FilmPen, x: number, top: number, near: boolean): void {
 }
 
 function drawHero(p: FilmPen, cast: Troupe, x: number, y: number, t: number): void {
-  const blow = Math.sin(onTwos(t) * 7) * 0.07;
-  p.at(
-    x + 24,
-    y + 34,
-    () => {
-      p.rect(0, -1.6, 34, 3.2, '#e9f2f4');
-      p.rect(0, 0.4, 34, 1.2, '#8fa6ae');
-      p.box(-3, -6, 4, 12, 1.6, '#e6b84f');
-      p.box(-12, -2.2, 10, 4.4, 2, '#7a2a1c');
-    },
-    -0.75 + Math.sin(onTwos(t) * 5) * 0.25,
-  );
+  const beat = onTwos(t);
+  const blow = Math.sin(beat * 7) * 0.07;
+  const swing = Math.sin(beat * 5);
   drawActor(
     p,
     cast,
@@ -62,12 +53,24 @@ function drawHero(p: FilmPen, cast: Troupe, x: number, y: number, t: number): vo
     0.44,
     {
       top: cast.robe,
+      arm: cast.robeArm,
+      left: [-46, 116],
+      right: [92, 74 - swing * 10],
+      holds: () => p.at(0, 0, () => drawSword(p), -0.75 + swing * 0.25),
       head: { turn: 0.4, lookX: 0.6, open: 0.6, brow: 0.8 },
       options: { wig: cast.topknot },
       behind: () => p.at(0, -8, () => drawPart(p.ctx, cast.mane), blow, 0.86),
     },
     t,
   );
+}
+
+/** Tin foil. The origin is the grip. */
+function drawSword(p: FilmPen): void {
+  p.rect(10, -3.6, 80, 7.2, '#e9f2f4');
+  p.rect(10, 0.8, 80, 2.8, '#8fa6ae');
+  p.box(7, -13, 8, 26, 3, '#e6b84f');
+  p.box(-16, -5, 24, 10, 4, '#7a2a1c');
 }
 
 /** Coloured paper, two table tennis balls and a rubber band. The ears are real. */

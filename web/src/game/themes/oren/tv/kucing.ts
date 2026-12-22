@@ -1,6 +1,7 @@
 import { TV_TEXT } from '../../../content/tv';
 import { mod } from '../../../render/math';
 import { onTwos } from '../../../render/pose';
+import { drawArm } from '../characters/arms';
 import type { Troupe } from '../characters/cat';
 import { AMBER, LASER } from '../palette';
 import { drawPart } from '../parts';
@@ -53,7 +54,11 @@ function drawKapten(p: FilmPen, cast: Troupe, t: number, hot: boolean): void {
     p.at(x, y + Math.sin(beat * 5 + x) * 2, () => drawPart(ctx, cast.foot), 1.5, 0.6);
   }
   p.at(92, 88, () => drawPart(ctx, cast.shirt), Math.PI / 2 - 0.06, 0.5, 0.62);
-  p.at(134, 100 + Math.sin(beat * 4) * 1.5, () => drawPart(ctx, cast.forearm), -Math.PI / 2 - 0.12, 0.72);
+  // Straight ahead, from behind the chin.
+  const paw = [74, 2 + Math.sin(beat * 4) * 3] as const;
+  for (const half of ['upper', 'lower'] as const) {
+    p.at(106, 89, () => drawArm(ctx, cast.shirtArm, half, 1, [0, 0], paw), 0, 0.76);
+  }
   drawActor(
     p,
     cast,

@@ -86,7 +86,7 @@ const MOODS: Record<string, KidMood> = {
   gosip: {
     pose: pose({
       ...{ turn: 1, lookX: 0.95, pupil: 0.7, open: 1.05, brow: 0, earL: 0.1, earR: -0.25 },
-      ...{ lean: 15, tilt: 0.12, tail: -2.2, curl: 1.1, leftX: -20, rightX: 92, rightY: -172 },
+      ...{ lean: 15, tilt: 0.12, tail: -2.2, curl: 1.1, leftX: -20, rightX: 86, rightY: -134 },
     }),
     wag: 0.06,
     says: KID_SAYS.gossip,
@@ -103,7 +103,7 @@ const THRILLED: KidMood = {
   pose: pose({
     ...{ turn: 0.7, lookX: 0.6, pupil: 1, open: 1.35, brow: -0.1, earL: -0.12, earR: -0.12 },
     ...{ wigX: -13, wigY: -9, wigTilt: -0.2, lean: 9, tail: -1.8, curl: 0.9, puff: 1.35 },
-    ...{ leftX: -40, leftY: -60, rightX: 66, rightY: -96 },
+    ...{ leftX: -28, leftY: -42, rightX: 66, rightY: -96 },
   }),
   paws: 'swat',
   follows: 'laser',

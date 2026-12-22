@@ -115,7 +115,7 @@ export const createOren: CreateTheme = ({ surface, calm }) => {
     prepare() {
       const { scale } = surface;
       const big = paintCast(CLOSE_UP * scale);
-      const troupe = { ...shrink(big, ON_TV), ...paintCostumes(CLOSE_UP * ON_TV * scale) };
+      const troupe = { ...shrink(big, ON_TV), ...paintCostumes(CLOSE_UP * ON_TV * scale, big.bareArm) };
       art = {
         cast: shrink(big, IN_ROOM),
         room: paintRoom(scale, troupe),

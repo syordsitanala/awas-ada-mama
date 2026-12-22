@@ -2,14 +2,14 @@ import { ROOM_TEXT } from '../../content/room';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../engine/canvas';
 import { createRng } from '../../engine/rng';
 import { paintSprite, type Sprite } from '../../render/sprite';
-import type { Troupe } from './characters/cat';
-import { drawHead, HEAD_REST } from './characters/cat';
+import type { HeadOptions, Troupe } from './characters/cat';
 import { paintDoorway } from './door';
 import { defocus, gradeFilm, paintWood } from './film';
 import { paintBackpack, paintTvCorner, paintWardrobe } from './furniture';
-import { drawPart } from './parts';
+import { drawPart, type Part } from './parts';
 import { FilmPen } from './pen';
 import { DARK, spot } from './soft';
+import { drawActor } from './tv/scene';
 import { paintWindow } from './window';
 
 const FLOOR = 402;
@@ -127,23 +127,13 @@ function paintPortrait(ctx: CanvasRenderingContext2D, cast: Troupe): void {
   studio.addColorStop(0, '#9fc6dc');
   studio.addColorStop(1, '#2d5a86');
   p.rect(x, y, w, h, studio);
-  const sit = (dx: number, dy: number, size: number, body: () => void, options: Parameters<typeof drawHead>[3]) =>
-    p.at(
-      x + dx,
-      y + dy,
-      () => {
-        p.at(0, 42, body);
-        drawHead(ctx, cast, { ...HEAD_REST, open: 0.7 }, options);
-      },
-      0,
-      size,
-    );
-  sit(28, 36, 0.34, () => drawPart(ctx, cast.uniform), {
-    wig: cast.bald,
-    over: () => drawPart(ctx, cast.moustache),
-  });
-  sit(78, 38, 0.34, () => drawPart(ctx, cast.gown), { wig: cast.curlers });
-  sit(53, 62, 0.27, () => drawPart(ctx, cast.shirt), { wig: cast.bowlCut });
+  const sit = (dx: number, dy: number, size: number, top: Part, arm: Part, options: HeadOptions) => {
+    const paws = { left: [-44, 134], right: [44, 134] } as const;
+    drawActor(p, cast, x + dx, y + dy, size, { ...{ top, arm, ...paws, options }, head: { open: 0.7 } }, 1);
+  };
+  sit(28, 36, 0.34, cast.uniform, cast.uniformArm, { wig: cast.bald, over: () => drawPart(ctx, cast.moustache) });
+  sit(78, 38, 0.34, cast.gown, cast.gownArm, { wig: cast.curlers });
+  sit(53, 62, 0.27, cast.shirt, cast.shirtArm, { wig: cast.bowlCut });
   p.poly([x, y, x + 34, y, x + 6, y + h, x, y + h], 'rgba(255,255,255,.12)');
   ctx.restore();
 }

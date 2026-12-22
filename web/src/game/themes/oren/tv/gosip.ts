@@ -1,7 +1,7 @@
 import { TV_TEXT } from '../../../content/tv';
 import { onTwos } from '../../../render/pose';
 import type { Troupe } from '../characters/cat';
-import { drawPart, type Part } from '../parts';
+import type { Part } from '../parts';
 import type { FilmPen } from '../pen';
 import { caption, drawActor, fillScreen, type TvScene } from './scene';
 
@@ -20,19 +20,32 @@ export const drawGosip: TvScene = (p, cast, t) => {
     106,
     54,
     0.36,
-    { top: cast.jacket, head: { lookX: leftTalks ? -1 : 1, open: 0.55, turn: leftTalks ? -0.3 : 0.3 } },
+    {
+      ...{ top: cast.jacket, arm: cast.jacketArm, left: [-40, 134], right: [40, 134] },
+      head: { lookX: leftTalks ? -1 : 1, open: 0.55, turn: leftTalks ? -0.3 : 0.3 },
+    },
     t,
   );
-  drawNeighbour(p, cast, 1, leftTalks, cast.curlers, cast.gown, t);
-  drawNeighbour(p, cast, -1, !leftTalks, cast.bob, cast.blouse, t);
+  drawNeighbour(p, cast, 1, leftTalks, { wig: cast.curlers, top: cast.gown, arm: cast.gownArm }, t);
+  drawNeighbour(p, cast, -1, !leftTalks, { wig: cast.bob, top: cast.blouse, arm: cast.blouseArm }, t);
   drawCart(p);
   caption(p, TV_TEXT.gosip.lines[turn]);
 };
 
-/** `side` is where she looks: 1 for the one on the left. The mouth does not move. The head does the talking. */
-function drawNeighbour(p: FilmPen, cast: Troupe, side: number, talks: boolean, wig: Part, top: Part, t: number): void {
+interface Outfit {
+  readonly wig: Part;
+  readonly top: Part;
+  readonly arm: Part;
+}
+
+/** `side` is where she looks: 1 for the one on the left. The mouth does not move. The head and a paw do the talking. */
+function drawNeighbour(p: FilmPen, cast: Troupe, side: number, talks: boolean, outfit: Outfit, t: number): void {
   const beat = onTwos(t);
   const nod = talks ? Math.abs(Math.sin(beat * 9)) : 0;
+  const { wig, top, arm } = outfit;
+  // Behind the paw it stays a secret.
+  const near = [side * (talks ? 70 : 30), talks ? 14 : 96] as const;
+  const far = [side * -44, 134] as const;
   drawActor(
     p,
     cast,
@@ -40,7 +53,7 @@ function drawNeighbour(p: FilmPen, cast: Troupe, side: number, talks: boolean, w
     64 - nod * 3,
     0.52,
     {
-      top,
+      ...{ top, arm, left: side > 0 ? far : near, right: side > 0 ? near : far },
       tilt: side * (talks ? 0.1 : -0.04),
       head: talks
         ? { turn: side * 0.8, lookX: side * 0.9, open: 0.55, pupil: 0.25, brow: 0.5 }
@@ -49,7 +62,6 @@ function drawNeighbour(p: FilmPen, cast: Troupe, side: number, talks: boolean, w
     },
     t,
   );
-  if (talks) p.at(44 + (side > 0 ? 40 : 84), 78, () => drawPart(p.ctx, cast.forearm), Math.PI - side * 0.35, 0.44);
 }
 
 function drawCart(p: FilmPen): void {

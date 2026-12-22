@@ -31,6 +31,7 @@ export const drawMenantu: TvScene = (p, cast, t) => {
     zoom,
     {
       top: cast.dress,
+      ...{ arm: cast.dressArm, left: [-21, 90], right: [21, 93] },
       head: { open: 0.8, pupil: 0.5, brow: -0.2, lookX: shot % 2 ? 0.7 : 0, earL: 0.35, earR: 0.35 },
       options: { wig: cast.tiara, over: () => drawTears(p, t) },
       behind: () => drawPart(p.ctx, cast.veil),

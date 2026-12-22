@@ -98,8 +98,11 @@ export function drawWindowClock(
   const paw = glass - 11 + nudge;
   const wobble = push > 0.24 ? Math.sin((push - 0.24) * 40) * Math.exp(-(push - 0.24) * 7) : 0;
   const danger = late ? 0.13 : 0.05;
-  for (let x = X + 26; x < paw - 12; x += 7) {
-    p.at(x, SILL - 9 + Math.sin(x * 0.12 + t * 1.6) * 0.8, () => drawPart(ctx, cast.tail), 0, 0.62, 0.5);
+  // It is as long as it has to be. The stripes move along with the paw.
+  for (let i = Math.floor((paw - 32 - X - 20) / 7); i >= 0; i--) {
+    const x = paw - 32 - i * 7;
+    const fur = i % 2 ? cast.tailStripe : cast.tail;
+    p.at(x, SILL - 9 + Math.sin(i * 0.8 + t * 1.6) * 0.5, () => drawPart(ctx, fur), 0, 0.62, 0.53);
   }
   p.at(paw - 24, SILL - 9, () => drawPart(ctx, cast.forearm), -Math.PI / 2, 0.52);
   p.at(glass + 7, SILL, () => drawGlass(p), Math.abs(wobble) * danger + (late ? 0.03 : 0));

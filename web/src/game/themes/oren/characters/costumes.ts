@@ -1,5 +1,6 @@
 import { paintPart, type Part } from '../parts';
-import { paintSleeve, paintTop, TORSO } from './clothes';
+import { paintArm, paintSleeve, type Sleeve } from './arms';
+import { paintTop, TORSO } from './clothes';
 import { paintBald, paintBob, paintMane, paintMoustache, paintTopknot } from './hairpieces';
 import { paintGlasses, paintMask, paintShroud, paintTiara, paintVeil } from './headwear';
 import { DENIM, KHAKI, paintDots, paintJacket, paintLace, paintRobe, paintUniform, SILK } from './outfits';
@@ -19,22 +20,26 @@ export type CostumeParts = {
   readonly tiara: Part;
   readonly shroud: Part;
   readonly uniform: Part;
-  readonly uniformSleeve: Part;
+  readonly uniformArm: Part;
   readonly robe: Part;
-  readonly robeSleeve: Part;
+  readonly robeArm: Part;
   readonly dress: Part;
+  readonly dressArm: Part;
   readonly blouse: Part;
-  readonly blouseSleeve: Part;
+  readonly blouseArm: Part;
   /** Denim, open at the front. */
   readonly jacket: Part;
+  readonly jacketArm: Part;
+  /** Nobody in it. */
   readonly jacketSleeve: Part;
 };
 
 const BLOUSE = '#3f9c8f';
+const SATIN = '#fff4e6';
 
-export function paintCostumes(density: number): CostumeParts {
+export function paintCostumes(density: number, bareArm: Part): CostumeParts {
   const paint = (box: Part['box'], draw: (ctx: CanvasRenderingContext2D) => void) => paintPart(box, density, draw);
-  const sleeve = (color: string) => paint([-22, -16, 44, 56], (ctx) => paintSleeve(ctx, color));
+  const arm = (sleeve: Sleeve) => paintArm(density, bareArm, sleeve);
   return {
     bob: paint([-84, -98, 168, 156], paintBob),
     bald: paint([-84, -78, 168, 104], paintBald),
@@ -47,13 +52,15 @@ export function paintCostumes(density: number): CostumeParts {
     tiara: paint([-70, -92, 150, 158], paintTiara),
     shroud: paint([-90, -122, 180, 330], paintShroud),
     uniform: paint(TORSO, paintUniform),
-    uniformSleeve: sleeve(KHAKI),
+    uniformArm: arm({ color: KHAKI, cuff: 36 }),
     robe: paint(TORSO, paintRobe),
-    robeSleeve: sleeve(SILK),
-    dress: paint(TORSO, (ctx) => paintTop(ctx, '#fff4e6', paintLace)),
+    robeArm: arm({ color: SILK, cuff: 48, flare: 22, pale: true }),
+    dress: paint(TORSO, (ctx) => paintTop(ctx, SATIN, paintLace)),
+    dressArm: arm({ color: SATIN, pattern: paintLace, cuff: 50, pale: true }),
     blouse: paint(TORSO, (ctx) => paintTop(ctx, BLOUSE, paintDots)),
-    blouseSleeve: sleeve(BLOUSE),
+    blouseArm: arm({ color: BLOUSE, pattern: paintDots, cuff: 15, flare: 19, trim: '#e6f1dc' }),
     jacket: paint(TORSO, paintJacket),
-    jacketSleeve: sleeve(DENIM),
+    jacketArm: arm({ color: DENIM, cuff: 50 }),
+    jacketSleeve: paint([-27, -18, 54, 78], (ctx) => paintSleeve(ctx, { color: DENIM, cuff: 50 })),
   };
 }
