@@ -58,8 +58,7 @@ Aturan 1-3 dijaga ESLint.
 
 ## Rencana
 
-1. Rilis APK bertanda tangan. Kuncinya udah ada, tapi APK di situs masih debug.
-2. Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
+- Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
 
 ## Ide ekspansi yang belum dikerjakan
 
