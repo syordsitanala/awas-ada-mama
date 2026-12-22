@@ -54,10 +54,11 @@ Aturan 1-3 dijaga ESLint.
 - Jangan deploy, push, atau bikin resource cloud kalau nggak diminta.
 - `deploy-cloudrun.ps1 -ProjectId awas-ada-mama -Domain awasadamama.syordsitanala.com` jalan dari cek sampai live. `-BuildOnly` berhenti sebelum nyentuh Google Cloud.
 - APK rilis butuh `web/android/keystore.properties`. Tanpa itu hasilnya APK debug, dengan peringatan.
+- Kunci tanda tangannya di `~/keystores/awas-ada-mama/`, sengaja di luar repo biar nggak ikut kehapus. Jangan pernah bikin kunci baru atau commit kuncinya: HP cuma mau masang update yang kuncinya sama.
 
 ## Rencana
 
-1. Bikin keystore, lalu rilis APK bertanda tangan.
+1. Rilis APK bertanda tangan. Kuncinya udah ada, tapi APK di situs masih debug.
 2. Iklan asli di APK lewat `platform/ads.ts`, di antara malam atau sebagai "tonton iklan buat lanjut". Jangan ada elemen iklan palsu di dalam gameplay.
 
 ## Ide ekspansi yang belum dikerjakan
