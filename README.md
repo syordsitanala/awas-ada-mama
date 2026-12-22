@@ -61,18 +61,24 @@ the properties file is ever committed. Keep a backup of both.
 ## Release
 
 ```powershell
-.\deploy-cloudrun.ps1 -ProjectId awas-ada-mama -Domain game.example.com
+.\deploy-cloudrun.ps1 -ProjectId awas-ada-mama -Domain awasadamama.syordsitanala.com
 ```
 
 It runs the checks, builds website and app, puts the APK on the website, deploys to Cloud Run, and checks that `/`,
 `/en`, `/play` and the APK answer. You need `gcloud auth login`. `-BuildOnly` stops before anything reaches Google
 Cloud. To look at that build, run `npm run preview` in `web/` and open http://localhost:4173.
 
-`-Domain` is optional. It only sets the address that the pages give to search engines and share previews. Connecting the
-domain is a one-time step of its own. Cloud Run's built-in
-[domain mapping](https://docs.cloud.google.com/run/docs/mapping-custom-domains) does not cover Jakarta
-(`asia-southeast2`), so use a load balancer or Firebase Hosting in front of the service, or pick a
-[region that has it](https://docs.cloud.google.com/run/docs/locations), such as `asia-southeast1`, in `brand.json`.
+`-Domain` only sets the address that the pages give to search engines and share previews. Without it they use the run.app
+address. Connecting a domain is a one-time step of its own:
+
+```powershell
+gcloud beta run domain-mappings create --service awas-ada-mama --domain awasadamama.syordsitanala.com `
+    --region asia-southeast1 --project awas-ada-mama
+```
+
+Then point the name at Google where the domain's DNS lives, here Netlify: `awasadamama CNAME ghs.googlehosted.com`. The
+certificate follows by itself, within 24 hours at most. The service runs in Singapore because Cloud Run
+[cannot do this in Jakarta](https://docs.cloud.google.com/run/docs/mapping-custom-domains).
 
 The game lives in the Google Cloud project `awas-ada-mama`. Another project needs this once:
 
