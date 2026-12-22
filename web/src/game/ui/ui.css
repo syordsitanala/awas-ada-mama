@@ -32,14 +32,15 @@ b {
 
 #game {
   --gap: 12px;
-  --left: max(var(--gap), env(safe-area-inset-left));
+  --top: max(var(--gap), env(safe-area-inset-top));
   --right: max(var(--gap), env(safe-area-inset-right));
+  --bottom: max(var(--gap), env(safe-area-inset-bottom));
+  --left: max(var(--gap), env(safe-area-inset-left));
   position: fixed;
   inset: 0;
   display: flex;
   gap: var(--gap);
-  padding: max(var(--gap), env(safe-area-inset-top)) var(--right) max(var(--gap), env(safe-area-inset-bottom))
-    var(--left);
+  padding: var(--top) var(--right) var(--bottom) var(--left);
 }
 .stage-area {
   flex: 1;
@@ -341,10 +342,7 @@ button:focus-visible {
     flex: none;
     align-self: center;
     display: flex;
-    flex-direction: column;
     gap: 6px;
-    width: 72px;
-    height: min(100%, 420px);
     padding: 7px;
     background: var(--pad);
     border: var(--pad-border);
@@ -368,8 +366,38 @@ button:focus-visible {
     height: calc(100% + 10px);
   }
 }
+/* On its side the picture stands in the middle of the screen, like on a computer. The remote lies in the margin on its
+   right. Only where that margin is too narrow does the picture move over. */
+@media (pointer: coarse) and (orientation: landscape) {
+  #game {
+    --remote: 72px;
+  }
+  .stage-area {
+    --room: calc(var(--remote) + var(--gap));
+    grid-template-columns: 1fr auto minmax(var(--room), 1fr);
+  }
+  /* The menu has no remote. */
+  .stage-area:has(.overlay-title:not([hidden])) {
+    --room: 0px;
+  }
+  .stage {
+    grid-column: 2;
+    width: min(100cqw - var(--room), 100cqh * 16 / 9);
+  }
+  .pad {
+    position: absolute;
+    inset: var(--top) var(--right) var(--bottom) auto;
+    flex-direction: column;
+    width: var(--remote);
+    max-height: 420px;
+    margin-block: auto;
+  }
+}
 /* A phone on its side: the title card has to stay clear of the logo. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #game {
+    --gap: 6px;
+  }
   .overlay-title .card {
     padding-block: 0.5em 0.6em;
   }
@@ -389,34 +417,30 @@ button:focus-visible {
     margin-top: 0.5em;
   }
 }
-/* The same phone with the browser's bars in view: too low for the title card on the picture, or for six buttons in a row.
-   The title card goes next to the picture, and the remote gets two columns. */
+/* The browser's own bars leave such a phone even less height. The remote gets two columns, and the title card loses its
+   text bit by bit: what a thumb has to hit cannot shrink. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 330px) {
   #game {
-    --gap: 6px;
-  }
-  .stage-area:has(.overlay-title:not([hidden])) {
-    place-items: center start;
-  }
-  /* The card needs 250px. On a narrow screen the picture makes room for it. */
-  .stage:has(.overlay-title:not([hidden])) {
-    width: min(100cqw, calc(100cqh * 16 / 9), calc(100vw - var(--left) - var(--right) - var(--gap) - 250px));
-  }
-  .overlay-title {
-    inset: 0 auto 0 calc(100% + var(--gap));
-    width: calc(100vw - 100% - var(--left) - var(--right) - var(--gap));
-    padding: 0;
-    align-content: center;
-    place-items: center;
-    font-size: 12px;
-  }
-  .overlay-title .card {
-    width: min(100%, 27em);
+    --remote: 124px;
   }
   .pad {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    width: 124px;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 300px) {
+  .overlay-title .note {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 250px) {
+  .overlay-title .card {
+    width: max(var(--title-card), 190px);
+    padding-inline: 0.6em;
+  }
+  .overlay-title .pitch,
+  .overlay-title .keys {
+    display: none;
   }
 }
 @media (pointer: coarse) and (orientation: portrait) {
@@ -430,9 +454,7 @@ button:focus-visible {
     margin-top: 6vh;
   }
   .pad {
-    flex-direction: row;
     width: min(100%, 460px);
-    height: auto;
   }
   .pad-key {
     height: 58px;
