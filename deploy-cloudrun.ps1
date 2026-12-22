@@ -45,7 +45,8 @@ if (-not $BuildOnly) {
     # Cloud Run derives this address from the project number, so the pages can use it before the first deploy.
     $ProjectNumber = gcloud projects describe $ProjectId --format="value(projectNumber)"
     if ($LASTEXITCODE -ne 0) { throw "Cannot read project $ProjectId. Check the id, or run: gcloud auth login" }
-    $SiteUrl = "https://$($Brand.service)-$ProjectNumber.$($Brand.region).run.app"
+    $LiveUrl = "https://$($Brand.service)-$ProjectNumber.$($Brand.region).run.app"
+    $SiteUrl = $LiveUrl
 }
 if ($Domain) { $SiteUrl = "https://" + ($Domain -replace "^https?://", "").TrimEnd("/") }
 
@@ -90,8 +91,6 @@ finally {
 }
 
 Write-Step "[6/6] Checking the live site"
-$LiveUrl = gcloud run services describe $Brand.service --project $ProjectId --region $Brand.region --format="value(status.url)"
-if ($LASTEXITCODE -ne 0) { throw "Could not read the address of the service." }
 foreach ($Path in "/", "/en", "/play", "/download/$ApkName") {
     try { $Status = (Invoke-WebRequest "$LiveUrl$Path" -Method Head -UseBasicParsing).StatusCode }
     catch { $Status = $_.Exception.Message }
