@@ -69,7 +69,7 @@ function paintFoot(ctx: CanvasRenderingContext2D): void {
   paintToes(ctx, 0, 7, 6.6);
 }
 
-function paintToes(ctx: CanvasRenderingContext2D, x: number, y: number, gap: number): void {
+export function paintToes(ctx: CanvasRenderingContext2D, x: number, y: number, gap: number): void {
   ctx.lineCap = 'round';
   for (const [width, color] of [
     [2.6, 'rgba(110,50,18,.3)'],

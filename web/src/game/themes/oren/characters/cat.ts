@@ -4,6 +4,7 @@ import type { CostumeParts } from './costumes';
 import { drawEyes, paintIris, type Gaze } from './eyes';
 import { paintFace } from './face';
 import { paintLimbs } from './limbs';
+import { paintSitting } from './sitting';
 import { paintThings } from './things';
 import { paintWigs } from './wigs';
 
@@ -15,10 +16,12 @@ export type Troupe = Cast & CostumeParts;
 
 /** `density` is real pixels per unit. A head is about 130 units wide. */
 export function paintCast(density: number) {
+  const limbs = paintLimbs(density);
   return {
     ...paintFace(density),
     iris: paintIris(density),
-    ...paintLimbs(density),
+    ...limbs,
+    sitting: paintSitting(density, limbs.foot),
     ...paintClothes(density),
     ...paintWigs(density),
     ...paintThings(density),

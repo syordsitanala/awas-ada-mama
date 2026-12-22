@@ -5,7 +5,9 @@ import { AMBER } from '../palette';
 import { drawPart } from '../parts';
 import type { FilmPen } from '../pen';
 import { drawHead, HEAD_REST, type Cast } from './cat';
+import { drawConeBack, drawConeFront } from './cone';
 import { drawArm, drawTail } from './limbs';
+import { NECK_Y } from './sitting';
 
 /** The kid away from the table: on the way home, fast asleep, and very sorry. */
 
@@ -88,20 +90,19 @@ export function drawLoafTail(p: FilmPen, cast: Cast, t: number): void {
   drawTail(p.ctx, cast, { x: 38, y: -12, length: 140, from: 0.95, curl: 1.3 + sway * 0.34, fat: 1.05 });
 }
 
-/** The cone of shame. The origin is the bottom of the body. */
+/** Sitting up straight in the cone of shame. The origin is the ground between the paws. */
 export function drawSorry(p: FilmPen, cast: Cast, t: number): void {
   const { ctx } = p;
   const beat = onTwos(t);
-  const sob = Math.sin(beat * 5) * 1.2;
-  p.oval(0, 4, 100, 13, 'rgba(4,12,16,.6)');
-  drawTail(ctx, cast, { x: -46, y: -8, length: 104, from: -3.05, curl: -0.25, fat: 1 });
-  p.at(0, -104, () => drawPart(ctx, cast.shirt));
-  for (const side of [-1, 1]) p.at(side * 34, 2, () => drawPart(ctx, cast.foot));
+  const sob = Math.sin(beat * 5);
+  p.oval(0, 6, 104, 13, 'rgba(4,12,16,.6)');
+  drawTail(ctx, cast, { x: -60, y: -8, length: 100, from: -3.05, curl: -0.25, fat: 1 });
+  p.at(0, 0, () => drawPart(ctx, cast.sitting), 0, 1, 1 + sob * 0.004);
   p.at(
     0,
-    -146 + sob,
+    NECK_Y - 42 + sob * 1.2,
     () => {
-      drawConeOfShame(p);
+      drawConeBack(p);
       const look = { open: 1.12, pupil: 1, lookX: -0.55, lookY: -0.35, brow: -0.9 };
       const head = { ...HEAD_REST, ...look, turn: -0.2, earL: 0.85, earR: 0.85, wigY: 7 };
       if (mod(beat, 3.1) < 0.13) head.open = 0.05;
@@ -110,39 +111,5 @@ export function drawSorry(p: FilmPen, cast: Cast, t: number): void {
     },
     0.03,
   );
-  const sleeves = { sleeve: cast.shirtSleeve, forearm: cast.forearm };
-  for (const side of [-1, 1]) drawArm(ctx, sleeves, side, [side * 50, -70], [side * 14, -16]);
-  p.at(6, -276 + Math.sin(t * 3) * 1.6, () => p.shout(KID_SAYS.sorry, 0, 0, 26, AMBER), -0.04);
-}
-
-/** The inside, and the outside that runs down to the collar. */
-function drawConeOfShame(p: FilmPen): void {
-  const { ctx } = p;
-  const outside = ctx.createLinearGradient(-110, 0, 110, 0);
-  outside.addColorStop(0, 'rgba(226,240,240,.94)');
-  outside.addColorStop(0.45, 'rgba(178,204,206,.92)');
-  outside.addColorStop(1, 'rgba(96,130,136,.94)');
-  p.path((c) => {
-    c.moveTo(-117, -6);
-    c.quadraticCurveTo(-96, 74, -44, 112);
-    c.quadraticCurveTo(0, 124, 44, 112);
-    c.quadraticCurveTo(96, 74, 117, -6);
-  }, outside);
-  for (const x of [-58, -20, 22, 62]) p.line([x * 1.5, 40, x * 0.66, 113], 'rgba(255,255,255,.3)', 1.6);
-  const inside = ctx.createRadialGradient(0, 26, 16, 0, -10, 118);
-  inside.addColorStop(0, '#5d8489');
-  inside.addColorStop(0.72, '#b4cfd0');
-  inside.addColorStop(1, '#e9f4f2');
-  p.oval(0, -10, 118, 97, inside);
-  for (const angle of [-2.8, -2.2, -1.57, -0.94, -0.34]) {
-    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-    p.line([cos * 50, sin * 40, cos * 115, sin * 94 - 10], 'rgba(255,255,255,.4)', 1.6);
-  }
-}
-
-function drawConeFront(p: FilmPen): void {
-  p.oval(0, -10, 118, 97, null, '#fbfffe', 5);
-  p.oval(0, -10, 113, 92, null, 'rgba(20,60,70,.24)', 2);
-  // Held together with tape.
-  p.at(62, 74, () => p.box(-17, -8, 34, 16, 2, '#f3d58c'), -0.62);
+  p.at(6, -320 + Math.sin(t * 3) * 1.6, () => p.shout(KID_SAYS.sorry, 0, 0, 26, AMBER), -0.04);
 }

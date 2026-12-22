@@ -2,7 +2,7 @@ import { paintCloth, paintStitches, type Cloth } from '../cloth';
 import { paintPart, type Box, type Part } from '../parts';
 import type { Fold } from '../soft';
 
-const NAVY = '#46536e';
+export const NAVY = '#46536e';
 const DENIM = '#2c587f';
 const BATIK = '#b02a63';
 
@@ -53,7 +53,12 @@ export function paintTop(ctx: CanvasRenderingContext2D, color: string, pattern?:
 
 function paintShirt(ctx: CanvasRenderingContext2D): void {
   paintTop(ctx, NAVY);
-  // Ribbed collar and hem.
+  paintNeckline(ctx);
+  paintStitches(ctx, (c) => c.ellipse(0, -110, 230, 222, 0, 1.28, 1.86), 'rgba(20,28,44,.55)');
+}
+
+/** The ribbed collar of the shirt. */
+export function paintNeckline(ctx: CanvasRenderingContext2D): void {
   ctx.lineCap = 'round';
   for (const [width, color] of [
     [6, '#36425b'],
@@ -66,7 +71,6 @@ function paintShirt(ctx: CanvasRenderingContext2D): void {
     ctx.quadraticCurveTo(0, 17, 32, 0);
     ctx.stroke();
   }
-  paintStitches(ctx, (c) => c.ellipse(0, -110, 230, 222, 0, 1.28, 1.86), 'rgba(20,28,44,.55)');
 }
 
 export function paintSleeve(
