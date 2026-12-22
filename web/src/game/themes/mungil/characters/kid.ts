@@ -4,7 +4,7 @@ import type { Points, SketchPen } from '../pen';
 import { drawFace, drawTears } from './face';
 import type { KidMood, KidPose } from './kidPoses';
 import { drawHead, drawTail, scalePlate } from './pangolin';
-import { scatter } from '../scatter';
+import { scatter } from '../../../render/scatter';
 
 export interface Kid {
   readonly mood: KidMood;

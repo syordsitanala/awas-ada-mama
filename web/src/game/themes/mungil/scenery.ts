@@ -4,7 +4,7 @@ import type { Screen } from '../../render/theme';
 import { paintTvBody, SCREEN } from './furniture';
 import { BUTTER, LINE, MINT, PINK, WHITE, WOOD } from './palette';
 import { SketchPen } from './pen';
-import { scatter } from './scatter';
+import { scatter } from '../../render/scatter';
 import { Watercolor } from './wash';
 import { paintHut } from './window';
 

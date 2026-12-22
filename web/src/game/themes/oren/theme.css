@@ -1,0 +1,49 @@
+@import '@fontsource/chango/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-800.css';
+
+[data-theme='oren'] {
+  --page: #0a1c21;
+  --ink: #fff3dc;
+  --muted: #a3c2bb;
+  --accent: #ffb545;
+  --focus: #7fd0ff;
+  --dim: rgba(4, 12, 16, 0.66);
+
+  --body-font: 'Plus Jakarta Sans', system-ui, 'Segoe UI', sans-serif;
+  --display-font: 'Chango', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --body-weight: 600;
+  --bold-weight: 800;
+  --display-weight: 400;
+
+  --stage-radius: 6px;
+  --stage-shadow: 0 0 0 2px #1d4450, 0 18px 60px rgba(0, 0, 0, 0.6);
+
+  --card: rgba(9, 29, 35, 0.93);
+  --card-border: 0.09em solid rgba(167, 208, 192, 0.42);
+  --card-radius: 0.8em;
+  --card-shadow: 0 0.8em 2.2em rgba(0, 0, 0, 0.5);
+  --key: #1d4450;
+  --key-border: 0.09em solid #3e7c7a;
+  --star: #ffb545;
+  --star-off: #2b4b52;
+
+  --button: linear-gradient(#ffb45c, #ee8126);
+  --button-ink: #1d0f06;
+  --button-border: 0.1em solid #ffd39a;
+  --button-shadow: 0 0.24em 0 #8a4512;
+  --ghost: #1d4450;
+  --icon-border: 2px solid rgba(167, 208, 192, 0.5);
+  --icon-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+
+  /* The logo and the menu share the left side, the walk needs the right side. */
+  --title-place: end start;
+  --title-padding: 0 0 1.4em 2em;
+  --title-card: 47%;
+
+  --pad: #17363f;
+  --pad-border: 3px solid #050f12;
+  --pad-key: #fff3dc;
+  --pad-ink: #17363f;
+  --pad-on: #ff9f45;
+}

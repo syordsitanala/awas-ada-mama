@@ -38,12 +38,15 @@ Aturan 1-3 dijaga ESLint.
 
 ## Tema
 
-- Chibi (`themes/chibi`) selalu jadi tema awal. Pasar Malam (`themes/ghibli`) dan Mungil (`themes/mungil`) dimuat waktu dipilih di menu.
+- Chibi (`themes/chibi`) selalu jadi tema awal. Pasar Malam (`themes/ghibli`), Mungil (`themes/mungil`), dan Oren (`themes/oren`) dimuat waktu dipilih di menu.
 - `ghibli` cuma id internal. Jangan sampai muncul di UI, landing page, URL, nama file hasil build, atau halaman toko. Build menggantinya jadi `pasarmalam`.
 - Semua tokoh, bangunan, dan adegan orisinal. Jangan pakai atau meniru karakter milik studio lain, dan jangan menjiplak cuplikan film.
 - Pasar Malam: bianglala di jendela adalah jam. Posisinya menunjukkan sisa waktu sampai 21:00.
 - Mungil diminta sebagai "tema Chiikawa". Yang diambil cuma gayanya: kecil, garis pensil gemetar, warna pastel, gampang nangis. Tokohnya keluarga trenggiling orisinal. Nama dan karakter Chiikawa jangan pernah dipakai di mana pun yang dilihat pemain, termasuk halaman toko.
 - Mungil: bulan di jendela dan siput di HUD adalah jam. Bulannya makin ngantuk menjelang 21:00.
+- Oren: satu kucing oren gendut main semua peran, tinggal ganti wig dan baju. Mukanya selalu datar. Yang berakting cuma pupil, kuping, ekor, bulu, dan wig. Cuma Mama yang boleh mendesis, waktu marah. Semuanya difilmkan kelewat serius, kayak film bioskop.
+- Oren: tangan kucing di jendela dan di HUD adalah jam. Dia pelan-pelan nyenggol gelas es teh, sampai ujungnya jam 21:00.
+- Ide Oren datang dari tiga foto kucing. Fotonya jangan masuk repo atau ikut rilis, dan kostum Dora the Explorer di foto ketiga jangan ditiru.
 
 ## Rilis
 

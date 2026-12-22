@@ -8,7 +8,7 @@ import { drawMom, drawMomHead } from './characters/mom';
 import { drawLogo } from './logo';
 import { APRICOT, BUTTER, CREAM, LINE, MINT, PINK, ROSE, SKY } from './palette';
 import type { SketchPen } from './pen';
-import { scatter } from './scatter';
+import { scatter } from '../../render/scatter';
 import { GROUND_TOP, MEADOW_TV, type Scenery } from './scenery';
 import { drawTvPicture } from './tv';
 import { drawCloud } from './tv/scene';

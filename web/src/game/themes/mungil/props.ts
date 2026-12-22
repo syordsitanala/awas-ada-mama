@@ -4,7 +4,7 @@ import { paintSprite, type Sprite } from '../../render/sprite';
 import { SCREEN } from './furniture';
 import { APRICOT, BUTTER, EYE, LINE, MINT, PINK, ROSE, SAGE, SKY, WHITE, WOOD, WOOD_SHADE } from './palette';
 import { SketchPen } from './pen';
-import { scatter } from './scatter';
+import { scatter } from '../../render/scatter';
 import { drawTvPicture } from './tv';
 import { Watercolor } from './wash';
 

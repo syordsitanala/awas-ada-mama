@@ -12,7 +12,7 @@ web/
     content/               every Indonesian text: shows, dialogue, TV captions, UI copy
     engine/                loop, input, audio, canvas size, seeded random numbers, storage
     render/                the theme contract, and helpers that every theme uses
-    themes/                chibi/, ghibli/ (shown as "Pasar Malam"), mungil/, and registry.ts
+    themes/                chibi/, ghibli/ (shown as "Pasar Malam"), mungil/, oren/, and registry.ts
     ui/                    HTML on top of the canvas: menu, pause, results, theme picker, touch pad
     platform/              what differs between website and app: haptics, back button, ads
   src/landing/             the landing page; borrows drawing code from the themes

@@ -22,9 +22,11 @@
     "@capacitor/core": "^7.6.11",
     "@capacitor/haptics": "^7.0.1",
     "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/chango": "^5.3.1",
     "@fontsource/cherry-bomb-one": "^5.3.1",
     "@fontsource/mali": "^5.3.1",
     "@fontsource/mochiy-pop-one": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/sansita-swashed": "^5.3.1",
     "@fontsource/zen-maru-gothic": "^5.3.2"
   },

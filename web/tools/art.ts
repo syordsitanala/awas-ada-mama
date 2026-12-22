@@ -13,6 +13,8 @@ import { createGhibli } from '../src/game/themes/ghibli';
 import { FONTS as NIGHT_FONTS } from '../src/game/themes/ghibli/palette';
 import { createMungil } from '../src/game/themes/mungil';
 import { FONTS as PENCIL_FONTS } from '../src/game/themes/mungil/palette';
+import { createOren } from '../src/game/themes/oren';
+import { FONTS as FILM_FONTS } from '../src/game/themes/oren/palette';
 
 interface Picture {
   readonly file: string;
@@ -107,9 +109,11 @@ const PICTURES: readonly Picture[] = [
   screenshot('public/landing/screen-chibi.webp', createChibi, 21),
   screenshot('public/landing/screen-pasar-malam.webp', createGhibli, 21),
   screenshot('public/landing/screen-mungil.webp', createMungil, 21),
+  screenshot('public/landing/screen-oren.webp', createOren, 21),
 ];
 
-await Promise.all([...FONTS, ...NIGHT_FONTS, ...PENCIL_FONTS].map((font) => document.fonts.load(font)));
+const fonts = [...FONTS, ...NIGHT_FONTS, ...PENCIL_FONTS, ...FILM_FONTS];
+await Promise.all(fonts.map((font) => document.fonts.load(font)));
 for (const { file, width, height, draw } of PICTURES) {
   const canvas = document.createElement('canvas');
   canvas.width = width;

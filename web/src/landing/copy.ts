@@ -26,4 +26,5 @@ export const THEME_BLURBS: Record<string, string> = {
     'Malam musim hujan di kampung. Bianglala lepas dari pasar malam, melayang lewat jendela, dan mendarat jam sembilan.',
   mungil:
     'Keluarga trenggiling di liang bawah pohon. Gampang gemetar, gampang nangis, dan langsung gulung badan kalau ketahuan.',
+  oren: 'Satu kucing oren main semua peran, dari Mama sampai Kapten Kucing. Mukanya datar terus, yang panik cuma wig-nya.',
 };

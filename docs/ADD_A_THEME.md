@@ -25,13 +25,15 @@ Copy `src/game/themes/chibi` to `src/game/themes/wayang`, rename `createChibi` a
 | `keyvisual.ts` | The pictures behind the menu and both result cards                             |
 | `theme.css`    | Fonts and the look of the HTML cards                                           |
 
-The other two themes have the same layout and more to copy from:
+The other three themes have the same layout and more to copy from:
 
 - `themes/ghibli` (shown as "Pasar Malam"): painted backgrounds, and one wind that moves everything.
 - `themes/mungil`: a pencil line that trembles (`pen.ts`), watercolour (`wash.ts`), and moods written as data
   (`characters/kidPoses.ts`).
+- `themes/oren`: puppets put together from parts that are painted once (`parts.ts`, `characters/cat.ts`). Fur, hair
+  and cloth are too slow to draw per frame, so the cast is painted large and then copied to smaller sizes.
 
-In both, characters ease from pose to pose with `PoseRig` from `render/pose.ts`.
+In all three, characters ease from pose to pose with `PoseRig` from `render/pose.ts`.
 
 ## 2. Keep the contract
 
@@ -54,7 +56,7 @@ export const createWayang: CreateTheme = ({ surface, calm }) => ({
 - `prepare()` runs before the first frame, and again when the size or pixel density changes. Paint everything that stands
   still here, with `paintSprite(width, height, surface.scale, paint)`. Read `surface.scale` inside `prepare()`: it changes.
 - Never paint a detailed background per frame. The goal is 60 fps on a mid-range Android phone. On a desktop CPU slowed
-  down four times in Chrome's dev tools, `drawGame` takes 2 to 3 ms in Chibi and Mungil, and 4 to 5 ms in Pasar
+  down four times in Chrome's dev tools, `drawGame` takes 2 to 3 ms in Chibi, Mungil and Oren, and 4 to 5 ms in Pasar
   Malam: stay near that.
   Avoid `ctx.filter` and `shadowBlur`.
 - `t` is a clock in seconds that never stops, not even while the game is paused. Two calls can lie far apart, so treat a
@@ -130,8 +132,9 @@ Chibi, so Chibi needs a scene for it too, or the show stays in your theme only.
 Fonts come from npm (`npm install @fontsource/<name>`), never from a CDN. Import only the latin files of the weights you
 use. Check that the licence allows it. Google Fonts are fine.
 
-Draw the title picture so that the logo and the menu card do not cover each other or a face. On a phone held sideways the
-card takes up the lower 60% of the height.
+Draw the title picture so that the logo and the menu card do not cover each other or a face. On a phone held sideways
+the card takes up the lower 60% of the height. Make it wide enough for the names of all themes on one line, or it grows
+taller.
 
 ## 6. Register it
 
@@ -148,9 +151,9 @@ In `src/game/themes/registry.ts`:
 1. `THEME_BLURBS` in `src/landing/copy.ts`: one or two sentences, by theme id.
 2. A picture for before the live preview starts: add a `screenshot(...)` line and the fonts to `tools/art.ts`, then run
    `npm run art`.
-3. `src/landing/sections/themes.css`: `--wall-4`, and `.theme-4` with that picture and a frame. On wide screens the walls
-   and the grid count on three themes, so change both for four.
-4. `index.html`: the heading and the remote say "Tiga tema".
+3. `src/landing/sections/themes.css`: `--wall-5`, and `.theme-5` with that picture and a frame. On wide screens the cards
+   stand two by two, so a fifth one needs a row of its own.
+4. `index.html`: the heading and the remote say "Empat tema".
 
 ## 8. Check it
 
