@@ -5,7 +5,7 @@
   display: grid;
   justify-items: center;
   /* Room for the language button above the name. */
-  padding: 60px 12px 0;
+  padding: calc(60px + env(safe-area-inset-top)) 12px 0;
   overflow: hidden;
   background: #86d6cb;
   text-align: center;
@@ -31,8 +31,8 @@
 /* The other language, on the button of a remote. */
 .hero > .language {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: calc(14px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
   padding: 5px 13px 6px;
   background: #fff;
   border: 3px solid var(--ink);
@@ -165,100 +165,7 @@
   opacity: 1;
 }
 
-.big-tv {
-  position: relative;
-  margin-bottom: 20px;
-  padding: 3% 3% 0;
-  background: #ff8a73;
-  border: 5px solid var(--ink);
-  border-radius: 30px;
-  box-shadow:
-    inset 0 7px 0 rgba(255, 255, 255, 0.4),
-    0 7px 0 var(--ink);
-}
-.big-tv-screen {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #5b3a63 url('/landing/screen-chibi.webp') center / cover;
-  border: 5px solid var(--ink);
-  border-radius: 20px;
-  outline: 6px solid #5b3a63;
-  outline-offset: -11px;
-}
-.big-tv-screen canvas {
-  opacity: 0;
-}
-.big-tv-screen canvas.is-live {
-  opacity: 1;
-}
-.big-tv-front {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  height: clamp(34px, 6.4vw, 48px);
-  padding: 0 4%;
-}
-.vents {
-  width: 74px;
-  height: 17px;
-  background: repeating-linear-gradient(#c95443 0 5px, transparent 0 6px, transparent 0 12px);
-  border-radius: 3px;
-}
-.knobs {
-  justify-self: end;
-  width: 56px;
-  height: 24px;
-  background:
-    radial-gradient(circle at 12px 12px, #ffd84d 8px, var(--ink) 8.5px 11px, transparent 11.5px),
-    radial-gradient(circle at 44px 12px, #7fd1ec 8px, var(--ink) 8.5px 11px, transparent 11.5px);
-}
-/* Two eyes, a smile and rosy cheeks. */
-.face {
-  position: relative;
-  width: 78px;
-  height: 20px;
-  background:
-    radial-gradient(circle at 18px 7px, var(--ink) 4.5px, transparent 5px),
-    radial-gradient(circle at 60px 7px, var(--ink) 4.5px, transparent 5px),
-    radial-gradient(ellipse 8px 4.5px at 8px 15px, rgba(255, 70, 100, 0.55) 96%, transparent),
-    radial-gradient(ellipse 8px 4.5px at 70px 15px, rgba(255, 70, 100, 0.55) 96%, transparent);
-}
-.face::after {
-  content: '';
-  position: absolute;
-  left: 31px;
-  top: 4px;
-  width: 16px;
-  height: 9px;
-  border: 3px solid var(--ink);
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
-}
-.antenna {
-  position: absolute;
-  bottom: calc(100% + 3px);
-  left: 50%;
-  width: 0;
-}
-.antenna::before,
-.antenna::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: -5px;
-  width: 11px;
-  height: clamp(40px, 11vw, 70px);
-  background: #e3ebf5;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  transform-origin: bottom;
-  rotate: -28deg;
-}
-.antenna::after {
-  rotate: 24deg;
-}
-
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .logo {
     display: flex;
     gap: 0.4em;
@@ -296,5 +203,61 @@
   #hero-kid {
     right: 0;
     width: 22%;
+  }
+}
+
+/* A phone on its side shows the name and the buttons next to the TV, all on one screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    grid-template: 1fr auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3vw;
+    min-height: 100svh;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  /* Only its code fits: EN or ID. */
+  .hero > .language {
+    top: 10px;
+    right: auto;
+    left: calc(12px + env(safe-area-inset-left));
+    font-size: 0;
+  }
+  .hero > .language::before {
+    content: attr(hreflang);
+    font-size: 1rem;
+    text-transform: uppercase;
+  }
+  .hero > h1 {
+    grid-area: 2 / 1;
+  }
+  .logo-line {
+    font-size: min(9vw, 22svh, calc(54vw / var(--n)), calc(131svh / var(--n)));
+  }
+  .pitch {
+    grid-area: 3 / 1;
+    margin-top: 3svh;
+    font-size: clamp(0.85rem, 4.4svh, 1.125rem);
+  }
+  .actions {
+    grid-area: 4 / 1;
+    gap: 10px;
+    margin-top: 4svh;
+  }
+  .hero .button {
+    font-size: clamp(0.9rem, 5svh, 1rem);
+  }
+  /* As wide as the screen's height allows: everything but the front of the TV grows with it. */
+  .show {
+    --size: min(100%, (100svh - 66px) / 0.9);
+    grid-area: 1 / 2 / -1;
+    align-self: end;
+    width: var(--size);
+    padding-top: calc(0.34 * var(--size));
+  }
+  .big-tv {
+    margin-bottom: 12px;
+  }
+  .antenna::before,
+  .antenna::after {
+    height: min(70px, 16svh);
   }
 }

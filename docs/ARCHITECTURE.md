@@ -81,9 +81,10 @@ pixel density changes.
 `platform/index.ts` picks one while building, so neither carries the other's code. The app hides links to the landing
 page, uses native haptics, and gives the back button to the game: playing → pause → menu → close.
 
-The app always fills the screen. On a phone the website asks for that when a night starts or goes on, and turns the
-picture on its side (`platform/fullscreen.ts`). Some browsers refuse, such as those on an iPhone, so the game also has to
-fit between the browser's bars: see the end of `ui/ui.css`.
+The app always fills the screen. On a phone the website does so from the first tap on, which is when browsers allow it
+(`platform/fullscreen.ts`). Loading another page would end it, so there the landing page opens the game in a frame on top
+of itself, under the address `/play` (`landing/fullscreen.ts`). Some browsers refuse, such as those on an iPhone. Then the
+links load pages as usual, and the game has to fit between the browser's bars: see the end of `ui/ui.css`.
 
 `platform/ads.ts` is the slot for real ads. The game waits for `ads.betweenNights()` before each next night. For now it
 resolves at once.

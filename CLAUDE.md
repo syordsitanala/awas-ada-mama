@@ -18,7 +18,7 @@ Game arcade 2D satu tombol. Dari satu repo jadi tiga: landing page (`/` bahasa I
 
 ## Kontrol
 
-Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Layar sentuh dapat tombol saluran 1-5 dan jeda, di kanan gambar (di bawah kalau portrait). Di browser HP, layarnya otomatis penuh dan miring waktu malam dimulai, dan keluar dari layar penuh = jeda. Tombol kembali di APK: main → jeda → menu → keluar. Game jeda sendiri kalau tab atau app ditinggal.
+Klik, tap, atau Spasi = saluran berikutnya. Panah kiri/kanan = pindah saluran. 1-5 = langsung ke saluran. P atau Esc = jeda. Layar sentuh dapat tombol saluran 1-5 dan jeda, di kanan gambar (di bawah kalau portrait). Di browser HP semuanya layar penuh sejak tap pertama, dan game-nya miring. Pindah halaman selalu mematikan layar penuh, jadi "Main Sekarang" membuka game di dalam frame di atas landing page. Keluar dari layar penuh = jeda. Tombol kembali di APK: main → jeda → menu → keluar. Game jeda sendiri kalau tab atau app ditinggal.
 
 ## Perintah
 
@@ -28,7 +28,7 @@ Di `web/`: `npm run dev`, `npm run lint`, `npm run typecheck`, `npm test`, `npm 
 
 1. `core/` murni: cuma import sesama core, tanpa DOM, `Date`, atau `Math.random` (RNG disuntik). Core kenal peran saluran (`study`, `fun`, `filler`), bukan nama acara.
 2. Tema cuma baca state dan menggambar. Suara, toast, dan getar bereaksi ke `GameEvent`.
-3. `landing/` boleh pakai kode gambar tema. `game/` nggak pernah import `landing/`.
+3. `landing/` boleh pakai kode gambar tema dan `platform/fullscreen.ts`. `game/` nggak pernah import `landing/`.
 4. `main.ts` satu-satunya tempat modul dirangkai. Satu file satu tugas, usahakan di bawah 300 baris. Jangan bikin abstraksi yang belum dipakai.
 5. Latar dilukis sekali di `prepare()`, bukan tiap frame.
 6. Teks game ada di `web/src/game/content/`. Teks landing page ada di `web/src/landing/copy/`, tiap teks ditulis dalam `id` dan `en`. `web/index.html` cuma kerangkanya, dan `web/en.html` diisi otomatis dari situ.

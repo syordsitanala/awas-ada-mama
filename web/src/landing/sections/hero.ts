@@ -1,3 +1,4 @@
+import './big-tv.css';
 import './hero.css';
 import { STAGE_HEIGHT, STAGE_WIDTH } from '../../game/engine/canvas';
 import { createChibi } from '../../game/themes/chibi';

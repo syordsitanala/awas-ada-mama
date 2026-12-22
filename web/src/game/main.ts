@@ -84,7 +84,16 @@ document.addEventListener('visibilitychange', () => {
 fullscreen?.onChange((full) => {
   if (!full) pauseIfPlaying();
 });
+document.addEventListener('click', (event) => {
+  const leaving = (event.target as Element).closest('a');
+  if (!leaving) void fillScreen();
+});
 platform.onBackButton(goBack);
+
+/** On a phone every tap fills the screen, and a night waits until it is full. */
+async function fillScreen(): Promise<void> {
+  await fullscreen?.fill({ landscape: true });
+}
 
 function act(action: PlayerAction): void {
   if (!isPlaying()) return;
@@ -123,14 +132,14 @@ function openMenu(): void {
 
 async function startGame(): Promise<void> {
   hideCards();
-  await fullscreen?.fill();
+  await fillScreen();
   if (theme) openNight(createGame(theme.channels, Math.random));
 }
 
 async function startNextNight(): Promise<void> {
   const finished = session;
   if (!finished) return;
-  await fullscreen?.fill();
+  await fillScreen();
   await platform.ads.betweenNights();
   // The player may have left for the menu in the meantime.
   if (session === finished) openNight(createNextNight(finished.state, Math.random));
@@ -147,7 +156,7 @@ function openNight(state: GameState): void {
 }
 
 async function resume(): Promise<void> {
-  await fullscreen?.fill();
+  await fillScreen();
   setPaused(false);
 }
 

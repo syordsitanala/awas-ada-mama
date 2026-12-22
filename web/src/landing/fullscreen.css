@@ -1,0 +1,12 @@
+/* The game on top of the page. The page itself is gone meanwhile, so that its previews stop drawing. */
+.game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #2a1a33;
+  border: 0;
+}
+body.in-game > :not(.game) {
+  display: none;
+}
