@@ -389,20 +389,20 @@ button:focus-visible {
     margin-top: 0.5em;
   }
 }
-/* The same phone with the browser's bars in view: too low for a card on the picture, or for six buttons in a row. The card
-   goes next to the picture, and the remote gets two columns. */
+/* The same phone with the browser's bars in view: too low for the title card on the picture, or for six buttons in a row.
+   The title card goes next to the picture, and the remote gets two columns. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 330px) {
   #game {
     --gap: 6px;
   }
-  .stage-area {
+  .stage-area:has(.overlay-title:not([hidden])) {
     place-items: center start;
   }
-  /* A card needs 250px. On a narrow screen the picture makes room for it. */
-  .stage:not(.is-playing) {
+  /* The card needs 250px. On a narrow screen the picture makes room for it. */
+  .stage:has(.overlay-title:not([hidden])) {
     width: min(100cqw, calc(100cqh * 16 / 9), calc(100vw - var(--left) - var(--right) - var(--gap) - 250px));
   }
-  .overlay {
+  .overlay-title {
     inset: 0 auto 0 calc(100% + var(--gap));
     width: calc(100vw - 100% - var(--left) - var(--right) - var(--gap));
     padding: 0;
@@ -410,10 +410,6 @@ button:focus-visible {
     place-items: center;
     font-size: 12px;
   }
-  .overlay-pause {
-    background: none;
-  }
-  .card,
   .overlay-title .card {
     width: min(100%, 27em);
   }
