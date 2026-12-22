@@ -1,4 +1,5 @@
 import './download.css';
+import { describeApk } from '../copy/live';
 
 /** Written by the deploy script next to the APK. */
 interface Release {
@@ -26,10 +27,6 @@ async function fetchRelease(): Promise<Release | null> {
   }
 }
 
-function formatSize(bytes: number): string {
-  return `${(bytes / 1_048_576).toLocaleString('id-ID', { maximumFractionDigits: 1 })} MB`;
-}
-
 /** Everything about the APK stays hidden until we know there is one to download. */
 export async function mountDownload(): Promise<void> {
   const release = await fetchRelease();
@@ -40,6 +37,6 @@ export async function mountDownload(): Promise<void> {
     link.download = file;
   }
   const info = document.querySelector('#apk-info');
-  if (info) info.textContent = `Versi ${version}, ${formatSize(size)}. Jalan tanpa internet.`;
+  if (info) info.textContent = describeApk(version, size);
   for (const element of document.querySelectorAll<HTMLElement>('[data-needs-apk]')) element.hidden = false;
 }

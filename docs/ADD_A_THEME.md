@@ -104,8 +104,8 @@ export const CHANNELS: readonly ThemeChannel[] = [
 
 Exactly one `study`, exactly one `fun`, at least three `filler`. Each night uses both and three random fillers. `tint` is
 the light that the show throws into the room. A brand new show goes into `content/shows.ts` first, with its name and
-what Mama says about it, and into `SHOW_BLURBS` in `src/landing/copy.ts`. The landing page gallery draws the channels of
-Chibi, so Chibi needs a scene for it too, or the show stays in your theme only.
+what Mama says about it, and into `SHOW_BLURBS` in `src/landing/copy/live.ts`. The landing page gallery draws the
+channels of Chibi, so Chibi needs a scene for it too, or the show stays in your theme only.
 
 ## 5. Dress the menus
 
@@ -148,12 +148,12 @@ In `src/game/themes/registry.ts`:
 
 ## 7. Add it to the landing page
 
-1. `THEME_BLURBS` in `src/landing/copy.ts`: one or two sentences, by theme id.
+1. `THEME_BLURBS` in `src/landing/copy/live.ts`: one or two sentences, by theme id.
 2. A picture for before the live preview starts: add a `screenshot(...)` line and the fonts to `tools/art.ts`, then run
    `npm run art`.
 3. `src/landing/sections/themes.css`: `--wall-5`, and `.theme-5` with that picture and a frame. On wide screens the cards
    stand two by two, so a fifth one needs a row of its own.
-4. `index.html`: the heading and the remote say "Empat tema".
+4. `themes` in `src/landing/copy/page.ts`: the heading and the remote say "Empat tema" and "Four themes".
 
 ## 8. Check it
 

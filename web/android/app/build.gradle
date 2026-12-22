@@ -14,7 +14,7 @@ if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
 
 android {
     // Package of the Java code. It may stay as it is when brand.json gets another appId.
-    namespace "com.syordsitanala.gantisaluran"
+    namespace "com.syordsitanala.awasadamama"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId brand.appId

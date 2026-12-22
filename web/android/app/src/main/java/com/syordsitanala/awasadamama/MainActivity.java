@@ -1,4 +1,4 @@
-package com.syordsitanala.gantisaluran;
+package com.syordsitanala.awasadamama;
 
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;

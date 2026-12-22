@@ -4,7 +4,8 @@ Everything the player sees comes from `web/`: TypeScript, Vite and Canvas 2D, wi
 
 ```
 web/
-  index.html, play.html    the two pages; {{name}}, {{slug}}, {{logo}}, {{siteUrl}} are filled in by vite.config.ts
+  index.html, play.html    landing page and game; vite.config.ts fills in everything between {{ and }}
+  en.html                  a stand-in: vite.config.ts turns it into index.html with English words
   brand.json               name, slug, app id, service, region
   src/game/
     main.ts                composition root: the only place that wires modules together
@@ -16,6 +17,7 @@ web/
     ui/                    HTML on top of the canvas: menu, pause, results, theme picker, touch pad
     platform/              what differs between website and app: haptics, back button, ads
   src/landing/             the landing page; borrows drawing code from the themes
+    copy/                  its words in Indonesian and English: page.ts for index.html, live.ts for the scripts
   tests/                   rules, recorded games, theme contract
   tools/                   `npm run art`
   android/                 Capacitor project
@@ -87,6 +89,7 @@ shows its download buttons only when that file exists, so there is never a link 
 
 ## Serving
 
-`Dockerfile` copies `web/dist` into nginx on port 8080. `/play` serves `play.html`. Files in `/assets/` have a hash in
-their name and are cached for a year. Everything else is checked on every visit, so a release is live at once.
+`Dockerfile` copies `web/dist` into nginx on port 8080. `/play` serves `play.html` and `/en` serves `en.html`. Files in
+`/assets/` have a hash in their name and are cached for a year. Everything else is checked on every visit, so a release
+is live at once.
 `.gcloudignore` and `.dockerignore` list what may be uploaded, instead of what may not.

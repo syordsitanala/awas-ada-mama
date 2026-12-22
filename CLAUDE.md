@@ -1,6 +1,6 @@
-# Ganti Saluran! (nama sementara)
+# Awas Ada Mama!
 
-Game arcade 2D satu tombol. Dari satu repo jadi tiga: landing page (`/`), game web (`/play`), dan APK Android (`/download/ganti-saluran.apk`). TypeScript, Vite, Canvas 2D, Capacitor 7. Tanpa backend, tanpa framework UI, tanpa CDN. Semua teks yang dilihat pemain berbahasa Indonesia santai; kode, komentar, dan `docs/` berbahasa Inggris.
+Game arcade 2D satu tombol. Dari satu repo jadi tiga: landing page (`/` bahasa Indonesia, `/en` bahasa Inggris), game web (`/play`), dan APK Android (`/download/awas-ada-mama.apk`). TypeScript, Vite, Canvas 2D, Capacitor 7. Tanpa backend, tanpa framework UI, tanpa CDN. Semua teks yang dilihat pemain berbahasa Indonesia santai, kecuali halaman `/en`; kode, komentar, dan `docs/` berbahasa Inggris.
 
 - `docs/ARCHITECTURE.md`: susunan kode dan alur satu frame.
 - `docs/ADD_A_THEME.md`: cara bikin tema baru.
@@ -31,7 +31,7 @@ Di `web/`: `npm run dev`, `npm run lint`, `npm run typecheck`, `npm test`, `npm 
 3. `landing/` boleh pakai kode gambar tema. `game/` nggak pernah import `landing/`.
 4. `main.ts` satu-satunya tempat modul dirangkai. Satu file satu tugas, usahakan di bawah 300 baris. Jangan bikin abstraksi yang belum dipakai.
 5. Latar dilukis sekali di `prepare()`, bukan tiap frame.
-6. Teks game ada di `web/src/game/content/`, teks landing page di `web/index.html` dan `web/src/landing/copy.ts`.
+6. Teks game ada di `web/src/game/content/`. Teks landing page ada di `web/src/landing/copy/`, tiap teks ditulis dalam `id` dan `en`. `web/index.html` cuma kerangkanya, dan `web/en.html` diisi otomatis dari situ.
 7. Nama, slug, app id, service, dan region cuma di `web/brand.json`; versi di `web/package.json`. Habis ganti nama atau gambar chibi, jalankan `npm run art`.
 
 Aturan 1-3 dijaga ESLint.

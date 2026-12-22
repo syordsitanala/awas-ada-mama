@@ -80,8 +80,9 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregi
 if ($LASTEXITCODE -ne 0) { throw "Could not enable the Google Cloud APIs. Is billing linked to $ProjectId?" }
 Push-Location $PSScriptRoot
 try {
+    # Public without an "allUsers" rule, because an organization may forbid that one.
     gcloud run deploy $Brand.service --source . --project $ProjectId --region $Brand.region --platform managed `
-        --allow-unauthenticated --memory 256Mi --cpu 1 --min-instances 0 --max-instances 2 --quiet
+        --no-invoker-iam-check --memory 256Mi --cpu 1 --min-instances 0 --max-instances 2 --quiet
     if ($LASTEXITCODE -ne 0) { throw "The deploy failed." }
 }
 finally {
@@ -91,14 +92,14 @@ finally {
 Write-Step "[6/6] Checking the live site"
 $LiveUrl = gcloud run services describe $Brand.service --project $ProjectId --region $Brand.region --format="value(status.url)"
 if ($LASTEXITCODE -ne 0) { throw "Could not read the address of the service." }
-foreach ($Path in "/", "/play", "/download/$ApkName") {
+foreach ($Path in "/", "/en", "/play", "/download/$ApkName") {
     try { $Status = (Invoke-WebRequest "$LiveUrl$Path" -Method Head -UseBasicParsing).StatusCode }
     catch { $Status = $_.Exception.Message }
     if ($Status -ne 200) { throw "$LiveUrl$Path does not work: $Status" }
 }
 
 Write-Host "`nLive, version $Version" -ForegroundColor Green
-Write-Host "Landing page  $LiveUrl/"
+Write-Host "Landing page  $LiveUrl/ and in English $LiveUrl/en"
 Write-Host "Game          $LiveUrl/play"
 Write-Host "APK           $LiveUrl/download/$ApkName"
 if ($Domain) { Write-Host "The pages name $SiteUrl as their address. Make sure that domain points at this service." }

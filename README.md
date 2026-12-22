@@ -1,4 +1,4 @@
-# Ganti Saluran!
+# Awas Ada Mama!
 
 A one-button arcade game, in Indonesian. You are supposed to do your homework, but Kapten Kucing is on. Watch it in
 secret, listen for Mama, and switch back to the lesson before she opens the door.
@@ -7,9 +7,9 @@ One repo ships three things:
 
 | Address                       | What                                          |
 | ----------------------------- | --------------------------------------------- |
-| `/`                           | Landing page                                  |
+| `/` and `/en`                 | Landing page in Indonesian and in English     |
 | `/play`                       | The game in the browser                       |
-| `/download/ganti-saluran.apk` | Android app that opens straight into the game |
+| `/download/awas-ada-mama.apk` | Android app that opens straight into the game |
 
 There is no backend. The game runs fully offline and has four themes: Chibi (default), Pasar Malam,
 Mungil and Oren.
@@ -61,18 +61,30 @@ the properties file is ever committed. Keep a backup of both.
 ## Release
 
 ```powershell
-.\deploy-cloudrun.ps1 -ProjectId my-project -Domain game.example.com
+.\deploy-cloudrun.ps1 -ProjectId awas-ada-mama -Domain game.example.com
 ```
 
 It runs the checks, builds website and app, puts the APK on the website, deploys to Cloud Run, and checks that `/`,
-`/play` and the APK answer. You need `gcloud auth login` and a project with billing. `-BuildOnly` stops before anything
-reaches Google Cloud. To look at that build, run `npm run preview` in `web/` and open http://localhost:4173.
+`/en`, `/play` and the APK answer. You need `gcloud auth login`. `-BuildOnly` stops before anything reaches Google
+Cloud. To look at that build, run `npm run preview` in `web/` and open http://localhost:4173.
 
 `-Domain` is optional. It only sets the address that the pages give to search engines and share previews. Connecting the
 domain is a one-time step of its own. Cloud Run's built-in
 [domain mapping](https://docs.cloud.google.com/run/docs/mapping-custom-domains) does not cover Jakarta
 (`asia-southeast2`), so use a load balancer or Firebase Hosting in front of the service, or pick a
 [region that has it](https://docs.cloud.google.com/run/docs/locations), such as `asia-southeast1`, in `brand.json`.
+
+The game lives in the Google Cloud project `awas-ada-mama`. Another project needs this once:
+
+```powershell
+gcloud projects create my-project
+gcloud billing projects link my-project --billing-account ACCOUNT_ID
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project my-project
+# Cloud Build works as this account, which may start out without any rights.
+$Number = gcloud projects describe my-project --format "value(projectNumber)"
+gcloud projects add-iam-policy-binding my-project --role roles/run.builder `
+    --member "serviceAccount:$Number-compute@developer.gserviceaccount.com"
+```
 
 ## More
 

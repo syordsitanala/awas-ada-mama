@@ -3,14 +3,14 @@ import { STAGE_HEIGHT, STAGE_WIDTH } from '../../game/engine/canvas';
 import { CHANNELS } from '../../game/themes/chibi/channels';
 import { THEMES, type ThemeEntry } from '../../game/themes/registry';
 import { el } from '../../game/ui/dom';
-import { THEME_BLURBS } from '../copy';
+import { PICTURES, say, THEME_BLURBS } from '../copy/live';
 import { createDemo, type Demo } from '../demo';
 import { calm, mountPreview } from '../preview';
 
 function createThemeCard({ id, displayName, load }: ThemeEntry, index: number, demo: Demo): HTMLElement {
   const canvas = el('canvas');
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `Tema ${displayName}`);
+  canvas.setAttribute('aria-label', PICTURES.theme(displayName));
   mountPreview(canvas, { width: STAGE_WIDTH, height: STAGE_HEIGHT }, async (surface) => {
     const create = await load();
     const theme = create({ surface, calm });
@@ -23,7 +23,7 @@ function createThemeCard({ id, displayName, load }: ThemeEntry, index: number, d
       },
     };
   });
-  const text = el('div', 'theme-text', el('h3', '', displayName), el('p', '', THEME_BLURBS[id]));
+  const text = el('div', 'theme-text', el('h3', '', displayName), el('p', '', say(THEME_BLURBS[id])));
   return el('article', `theme-card theme-${index + 1}`, el('div', 'theme-screen', canvas), text);
 }
 

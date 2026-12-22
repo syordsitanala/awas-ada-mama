@@ -1,42 +1,41 @@
 <!doctype html>
-<html lang="id" data-theme="chibi">
+<!-- The words are in src/landing/copy/page.ts. en.html is this page in English. -->
+<html lang="{{lang}}" data-theme="chibi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{{name}} Game nonton kartun diam-diam</title>
-    <meta
-      name="description"
-      content="Disuruh ngerjain PR, padahal Kapten Kucing lagi tayang. Nonton diam-diam, ganti saluran sebelum Mama buka pintu. Gratis di browser dan Android."
-    />
-    <link rel="canonical" href="{{siteUrl}}/" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{siteUrl}}{{path}}" />
+    <link rel="alternate" hreflang="id" href="{{siteUrl}}/" />
+    <link rel="alternate" hreflang="en" href="{{siteUrl}}/en" />
+    <link rel="alternate" hreflang="x-default" href="{{siteUrl}}/en" />
     <meta name="theme-color" content="#86d6cb" />
     <link rel="icon" type="image/png" href="/landing/favicon.png" />
     <link rel="apple-touch-icon" href="/landing/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content="{{locale}}" />
     <meta property="og:site_name" content="{{name}}" />
-    <meta property="og:title" content="{{name}} Game nonton kartun diam-diam" />
-    <meta property="og:description" content="Nonton Kapten Kucing diam-diam. Ganti saluran sebelum Mama buka pintu." />
-    <meta property="og:url" content="{{siteUrl}}/" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{shareText}}" />
+    <meta property="og:url" content="{{siteUrl}}{{path}}" />
     <meta property="og:image" content="{{siteUrl}}/landing/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Mama angkat sandal di samping TV, si anak pegang remote dan pura-pura nggak tahu."
-    />
+    <meta property="og:image:alt" content="{{shareImage}}" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <main>
       <section id="mulai" class="hero" aria-labelledby="game-name">
         <div class="rays" aria-hidden="true"></div>
+        <a class="language" href="{{otherPath}}" lang="{{otherLang}}" hreflang="{{otherLang}}">{{otherLanguage}}</a>
         <h1 id="game-name"><span class="visually-hidden">{{name}}</span>{{logo}}</h1>
-        <p class="pitch">Nonton Kapten Kucing diam-diam. Ganti saluran sebelum Mama buka pintu.</p>
+        <p class="pitch">{{pitch}}</p>
         <div class="actions">
-          <a class="button" href="/play">Main Sekarang</a>
-          <a class="button ghost" href="#download" data-apk data-needs-apk hidden>Download APK</a>
+          <a class="button" href="/play">{{play}}</a>
+          <a class="button ghost" href="#download" data-apk data-needs-apk hidden>{{download}}</a>
         </div>
         <div class="show">
           <canvas id="hero-mom" aria-hidden="true"></canvas>
@@ -44,11 +43,7 @@
           <div class="big-tv">
             <div class="antenna" aria-hidden="true"></div>
             <div class="big-tv-screen">
-              <canvas
-                id="hero-screen"
-                role="img"
-                aria-label="Cuplikan permainan: si anak nonton TV, Mama sesekali buka pintu."
-              ></canvas>
+              <canvas id="hero-screen" role="img" aria-label="{{heroScreen}}"></canvas>
             </div>
             <div class="big-tv-front" aria-hidden="true">
               <span class="vents"></span>
@@ -61,39 +56,36 @@
 
       <section id="cara-main" class="section steps">
         <h2 class="sign" style="--tint: #5fae86">
-          <span class="number" aria-hidden="true">2</span><span class="title">Cara main</span>
+          <span class="number" aria-hidden="true">2</span><span class="title">{{steps}}</span>
           <span class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span>
         </h2>
+        <p class="lead on-card">{{stepsLead}}</p>
         <ol class="strip">
           <li class="panel">
             <div class="frame">
-              <canvas id="step-watch" role="img" aria-label="Si anak kegirangan nonton Kapten Kucing."></canvas>
+              <canvas id="step-watch" role="img" aria-label="{{watchPicture}}"></canvas>
             </div>
             <div class="caption">
-              <h3>Nonton</h3>
-              <p>Pindah ke Kapten Kucing. Makin lama bertahan, Seru naik makin cepat.</p>
+              <h3>{{watch}}</h3>
+              <p>{{watchText}}</p>
             </div>
           </li>
           <li class="panel">
             <div class="frame">
-              <canvas id="step-listen" role="img" aria-label="Bayangan kaki Mama muncul di bawah pintu."></canvas>
+              <canvas id="step-listen" role="img" aria-label="{{listenPicture}}"></canvas>
             </div>
             <div class="caption">
-              <h3>Pasang kuping</h3>
-              <p>TAP! TAP! Itu langkah Mama. Intip juga bayangan kaki di bawah pintu.</p>
+              <h3>{{listen}}</h3>
+              <p>{{listenText}}</p>
             </div>
           </li>
           <li class="panel">
             <div class="frame">
-              <canvas
-                id="step-switch"
-                role="img"
-                aria-label="Mama buka pintu, si anak sudah pura-pura belajar."
-              ></canvas>
+              <canvas id="step-switch" role="img" aria-label="{{backPicture}}"></canvas>
             </div>
             <div class="caption">
-              <h3>Balik tepat waktu</h3>
-              <p>Ganti ke Kelas Pak Rumus sebelum pintu kebuka. Telat sedikit, nyawa melayang.</p>
+              <h3>{{back}}</h3>
+              <p>{{backText}}</p>
             </div>
           </li>
         </ol>
@@ -101,46 +93,43 @@
 
       <section id="saluran" class="section channels">
         <h2 class="sign" style="--tint: #57b8f5">
-          <span class="number" aria-hidden="true">3</span><span class="title">Saluran TV</span>
+          <span class="number" aria-hidden="true">3</span><span class="title">{{channels}}</span>
           <span class="dots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></span>
         </h2>
-        <p class="lead">
-          Tiap malam ada lima saluran, urutannya diacak. Kapten Kucing dan Kelas Pak Rumus selalu tayang, sisanya
-          gantian.
-        </p>
+        <p class="lead">{{channelsLead}}</p>
         <ul id="tv-wall" class="tv-wall"></ul>
       </section>
 
       <section id="tema" class="section themes">
         <h2 class="sign" style="--tint: #8a7be0">
-          <span class="number" aria-hidden="true">4</span><span class="title">Empat tema</span>
+          <span class="number" aria-hidden="true">4</span><span class="title">{{themes}}</span>
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i></span>
         </h2>
-        <p class="lead">Mamanya sama galak, dunianya beda. Ganti kapan aja di menu.</p>
+        <p class="lead on-card">{{themesLead}}</p>
         <div id="theme-list" class="theme-list"></div>
       </section>
 
       <section id="download" class="section download">
         <div class="rays" aria-hidden="true"></div>
         <h2 class="sign" style="--tint: #f0b84f">
-          <span class="number" aria-hidden="true">5</span><span class="title">Mau main di mana?</span>
+          <span class="number" aria-hidden="true">5</span><span class="title">{{where}}</span>
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></span>
         </h2>
         <div class="ways">
           <article class="way">
-            <h3>Di browser</h3>
-            <p>HP atau laptop, langsung main. Nggak perlu akun.</p>
-            <a class="button" href="/play">Main Sekarang</a>
+            <h3>{{browser}}</h3>
+            <p>{{browserText}}</p>
+            <a class="button" href="/play">{{play}}</a>
           </article>
           <article class="way" data-needs-apk hidden>
-            <h3>Di Android</h3>
+            <h3>{{android}}</h3>
             <p id="apk-info"></p>
-            <a class="button" href="#download" data-apk>Download APK</a>
-            <h4>Cara pasang</h4>
+            <a class="button" href="#download" data-apk>{{download}}</a>
+            <h4>{{install}}</h4>
             <ol>
-              <li>Buka file APK yang sudah ke-download.</li>
-              <li>Kalau Android minta izin pasang aplikasi dari browser, izinkan.</li>
-              <li>Tekan Pasang, lalu buka {{name}}</li>
+              <li>{{installOpen}}</li>
+              <li>{{installAllow}}</li>
+              <li>{{installDone}}</li>
             </ol>
           </article>
         </div>
@@ -148,15 +137,15 @@
     </main>
 
     <footer class="footer">
-      <p>Acara ini fiktif. Kemiripan dengan mama siapa pun cuma kebetulan.</p>
+      <p>{{footer}}</p>
     </footer>
 
-    <nav class="remote" aria-label="Pindah bagian">
-      <a href="#mulai" title="Mulai"><span class="visually-hidden">Mulai, </span>1</a>
-      <a href="#cara-main" title="Cara main"><span class="visually-hidden">Cara main, </span>2</a>
-      <a href="#saluran" title="Saluran TV"><span class="visually-hidden">Saluran TV, </span>3</a>
-      <a href="#tema" title="Empat tema"><span class="visually-hidden">Empat tema, </span>4</a>
-      <a href="#download" title="Download"><span class="visually-hidden">Download, </span>5</a>
+    <nav class="remote" aria-label="{{sections}}">
+      <a href="#mulai" title="{{start}}"><span class="visually-hidden">{{start}}, </span>1</a>
+      <a href="#cara-main" title="{{steps}}"><span class="visually-hidden">{{steps}}, </span>2</a>
+      <a href="#saluran" title="{{channels}}"><span class="visually-hidden">{{channels}}, </span>3</a>
+      <a href="#tema" title="{{themes}}"><span class="visually-hidden">{{themes}}, </span>4</a>
+      <a href="#download" title="{{get}}"><span class="visually-hidden">{{get}}, </span>5</a>
     </nav>
 
     <script type="module" src="/src/landing/main.ts"></script>

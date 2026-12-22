@@ -1,8 +1,9 @@
-import { renameSync } from 'node:fs';
+import { readFileSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import brand from './brand.json';
+import { PAGE_WORDS, type Language, type Words } from './src/landing/copy/page';
 
 const root = import.meta.dirname;
 
@@ -13,7 +14,9 @@ const root = import.meta.dirname;
 function logoHtml(): string {
   const lines = [brand.name.split(' ')[0], brand.name.split(' ').slice(1).join(' ')].filter(Boolean);
   const letters = (line: string) =>
-    [...line.toUpperCase()].map((letter, i) => `<i style="--i:${i}">${letter}</i>`).join('');
+    [...line.toUpperCase()]
+      .map((letter, i) => `<i style="--i:${i}">${letter === ' ' ? '&nbsp;' : letter}</i>`)
+      .join('');
   const layers = (line: string) =>
     ['outline', 'rim', 'colour'].map((name) => `<b class="${name}">${letters(line)}</b>`);
   const lineHtml = (line: string) =>
@@ -21,30 +24,42 @@ function logoHtml(): string {
   return `<span class="logo" aria-hidden="true">${lines.map(lineHtml).join('')}</span>`;
 }
 
-/** Fills {{name}}, {{slug}}, {{logo}} and {{siteUrl}} in the HTML entries. deploy-cloudrun.ps1 sets SITE_URL. */
-function brandHtml(): Plugin {
-  const values: Record<string, string> = {
-    name: brand.name,
-    slug: brand.slug,
-    logo: logoHtml(),
-    siteUrl: (process.env.SITE_URL ?? '').replace(/\/+$/, ''),
-  };
+/** What stands between double braces in the pages. deploy-cloudrun.ps1 sets SITE_URL. */
+const BRAND: Record<string, string> = {
+  name: brand.name,
+  slug: brand.slug,
+  logo: logoHtml(),
+  siteUrl: (process.env.SITE_URL ?? '').replace(/\/+$/, ''),
+};
+
+/** Fills in the pages. The landing page exists once, in index.html, and en.html is the same page in English. */
+function pageWords(): Plugin {
   return {
-    name: 'brand-html',
+    name: 'page-words',
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => html.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match),
+      handler(html, { path }) {
+        const language: Language = path === '/en.html' ? 'en' : 'id';
+        const words: Record<string, Words> = path === '/play.html' ? {} : PAGE_WORDS;
+        const fill = (text: string): string =>
+          text.replace(/\{\{(\w+)\}\}/g, (_match, key: string) => {
+            const value = BRAND[key] ?? words[key]?.[language];
+            if (value === undefined) throw new Error(`Nothing to put in {{${key}}} of ${path}`);
+            return fill(value);
+          });
+        return fill(language === 'en' ? readFileSync(resolve(root, 'index.html'), 'utf8') : html);
+      },
     },
   };
 }
 
-/** The dev server serves /play the same way nginx does in production. */
+/** The dev server serves /play and /en the same way nginx does in production. */
 function cleanRoutes(): Plugin {
   return {
     name: 'clean-routes',
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url && /^\/play\/?(\?|$)/.test(req.url)) req.url = req.url.replace(/^\/play\/?/, '/play.html');
+        req.url = req.url?.replace(/^\/(play|en)\/?(?=\?|$)/, '/$1.html');
         next();
       });
     },
@@ -87,14 +102,16 @@ function hideInternalId(): Plugin {
 export default defineConfig(({ mode }) => {
   const forApp = mode === 'android';
   const outDir = forApp ? 'dist-android' : 'dist';
-  const play = resolve(root, 'play.html');
-  const input: Record<string, string> = forApp ? { play } : { landing: resolve(root, 'index.html'), play };
+  const page = (name: string) => resolve(root, `${name}.html`);
+  const input: Record<string, string> = forApp
+    ? { play: page('play') }
+    : { landing: page('index'), en: page('en'), play: page('play') };
 
   return {
     appType: 'mpa',
     // public/ only holds landing page files, so the app bundle leaves it out.
     publicDir: forApp ? false : 'public',
-    plugins: [brandHtml(), cleanRoutes(), hideInternalId(), ...(forApp ? [gameAsIndex(outDir)] : [])],
+    plugins: [pageWords(), cleanRoutes(), hideInternalId(), ...(forApp ? [gameAsIndex(outDir)] : [])],
     build: {
       outDir,
       rollupOptions: {

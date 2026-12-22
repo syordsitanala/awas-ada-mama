@@ -4,7 +4,8 @@
   position: relative;
   display: grid;
   justify-items: center;
-  padding: clamp(26px, 4.4vw, 46px) 12px 0;
+  /* Room for the language button above the name. */
+  padding: 60px 12px 0;
   overflow: hidden;
   background: #86d6cb;
   text-align: center;
@@ -27,6 +28,24 @@
   z-index: 0;
 }
 
+/* The other language, on the button of a remote. */
+.hero > .language {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 13px 6px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--ink);
+  color: var(--ink);
+  font: 800 1rem/1.2 var(--body-font);
+  text-decoration: none;
+}
+.hero > .language:hover {
+  background: #ffd84d;
+}
+
 .logo {
   display: grid;
   justify-items: center;
@@ -35,7 +54,7 @@
 }
 .logo-line {
   display: grid;
-  font-size: min(21vw, calc(88vw / var(--n)), 190px);
+  font-size: min(18vw, calc(108vw / var(--n)), 180px);
   line-height: 1.12;
   white-space: nowrap;
 }
@@ -252,7 +271,7 @@
     display: grid;
     justify-items: center;
     width: min(100%, 1240px, 150svh);
-    margin-top: 52px;
+    margin-top: 46px;
     padding-top: 0;
   }
   .big-tv {

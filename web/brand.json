@@ -1,7 +1,7 @@
 {
-  "name": "Ganti Saluran!",
-  "slug": "ganti-saluran",
-  "appId": "com.syordsitanala.gantisaluran",
-  "service": "ganti-saluran",
+  "name": "Awas Ada Mama!",
+  "slug": "awas-ada-mama",
+  "appId": "com.syordsitanala.awasadamama",
+  "service": "awas-ada-mama",
   "region": "asia-southeast2"
 }
