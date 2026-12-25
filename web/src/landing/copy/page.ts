@@ -13,11 +13,11 @@ export const PAGE_WORDS = {
   locale: { id: 'id_ID', en: 'en_US' },
   title: { id: '{{name}} Game nonton kartun diam-diam', en: '{{name}} A game about secret cartoons' },
   description: {
-    id: 'Disuruh ngerjain PR, padahal Kapten Kucing lagi tayang. Nonton diam-diam, ganti saluran sebelum Mama buka pintu. Gratis di browser dan Android.',
+    id: 'Disuruh ngerjain PR, padahal Kapten Kucing lagi tayang. Nonton diam-diam, tapi awas ada Mama di balik pintu. Gratis di browser dan Android.',
     en: 'You should be doing homework, but Kapten Kucing is on. Watch in secret and switch channels before Mama opens the door. Free in your browser and on Android.',
   },
   shareText: {
-    id: 'Nonton Kapten Kucing diam-diam. Ganti saluran sebelum Mama buka pintu.',
+    id: 'Nonton Kapten Kucing diam-diam, tapi awas ada Mama di balik pintu!',
     en: 'Watch cartoons in secret. Switch channels before Mama opens the door.',
   },
   shareImage: {
@@ -30,7 +30,7 @@ export const PAGE_WORDS = {
   otherLanguage: { id: 'English', en: 'Bahasa Indonesia' },
 
   pitch: {
-    id: 'Nonton Kapten Kucing diam-diam. Ganti saluran sebelum Mama buka pintu.',
+    id: 'Nonton Kapten Kucing diam-diam, tapi awas ada Mama di balik pintu!',
     en: 'That’s Indonesian for “watch out, Mom’s here!” Sneak in some cartoons, and switch channels before she opens the door.',
   },
   play: { id: 'Main Sekarang', en: 'Play Now' },
